@@ -420,7 +420,7 @@ class BaselineTests(unittest.TestCase):
             "SEO_CSS": "aea9aaf6e6704acabe4891b0ac98142966025a808ec6908954c410ff96f725da",
             "LEAD_FORM_HTML": "ebad8b2a87d805fb4e2e0fe6a9ca848ae6982d1f70782502b2900f36ae9fef06",
             "NEW_HOMEPAGE_PREVIEW_HTML":
-                "b77ce7f751f334f34554844b59fd9823aa771b3b4d46b3ece21253e6ee470f8a",
+                "520fbb9fa0c7d53cb10c88a10ad96625d8e05efdf88f0d1d5a2840f68fe3231c",
         }
         for name, digest in literals.items():
             with self.subTest(literal=name):
@@ -457,6 +457,9 @@ class BaselineTests(unittest.TestCase):
                         # The reviewed trust/area/availability copy is included
                         # in the homepage golden; Batch 8 context stays additive.
                         unchanged = re.sub(r'<section class="section-alt" id="batch8-home-context">.*?</section>',
+                                           "", unchanged, flags=re.S)
+                        # Featured Katie review is independently checked in full-site tests.
+                        unchanged = re.sub(r'\n<section class="featured-review-section".*?</section>\n',
                                            "", unchanged, flags=re.S)
                         self.assertEqual(hashlib.sha256(unchanged.encode()).hexdigest(), digest)
 
