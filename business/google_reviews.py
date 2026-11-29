@@ -3,9 +3,13 @@
 import requests
 from html import escape
 from urllib.parse import quote_plus
+from business.google_review_feed import latest_reviews_html
 
 def google_reviews_html(*, GOOGLE_PLACES_API_KEY, GOOGLE_REVIEWS_URL, _google_place_id):
     """Build the live Google rating/review section. Falls back cleanly if Google is unavailable."""
+    latest = latest_reviews_html(GOOGLE_REVIEWS_URL)
+    if latest:
+        return latest
     fallback = (
         '<h2>Customer reviews</h2>'
         '<p class="muted">See feedback from customers on Google, or leave a review after Nigel has completed your plumbing work.</p>'

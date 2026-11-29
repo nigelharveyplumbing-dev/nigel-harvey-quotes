@@ -9,3 +9,22 @@
 .hero-review-badge .google-rating{margin:0;text-align:left}
 .hero-review-badge + .actions,.hero-review-badge + .nav-actions{margin-top:22px}
 @media(max-width:420px){.hero-review-badge .review-summary{padding:12px 14px}.hero-review-badge .google-rating{column-gap:10px;row-gap:4px}.hero-review-badge .google-rating strong{font-size:1.35rem}}
+
+/* Owner-selected review beside the personal introduction. */
+.featured-review-section{padding:36px 0;background:#fff}
+.featured-review{padding:clamp(24px,4vw,48px);border:1px solid #c9dce5;border-left:5px solid #075587;border-radius:12px;background:#f1f7fa;overflow-wrap:anywhere}
+.featured-review-label{margin:0 0 8px;color:#075587;font-size:.9rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.featured-review h2{margin:0 0 12px}
+.featured-review-stars{color:#a96105;font-size:1.4rem;letter-spacing:.08em}
+.featured-review blockquote{margin:16px 0;color:#123143;font-size:clamp(1.2rem,2.3vw,1.75rem);line-height:1.5;font-weight:650}
+.featured-review blockquote p{margin:0}
+.featured-review-author{font-weight:750;margin:0 0 16px}
+.featured-review-author span{font-weight:400;color:#4c606c}
+.featured-review-full summary,.review-full summary{cursor:pointer;color:#075587;font-weight:750;min-height:44px;padding:10px 0}
+.featured-review-full summary:focus-visible,.review-full summary:focus-visible{outline:3px solid #075587;outline-offset:4px}
+.featured-review-full[open]{border-top:1px solid #c9dce5;padding-top:10px}
+.featured-review-full p,.review-text{white-space:pre-line}
+.review-excerpt{margin:16px 0 0}
+.google-review-card .review-meta{overflow-wrap:anywhere}
+.review-full[open] .review-text{margin-top:8px}
+@media(max-width:600px){.featured-review-section{padding:24px 0}.featured-review-author span{display:block;margin-top:4px}.featured-review{padding:22px}}

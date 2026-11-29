@@ -46,7 +46,20 @@ try{
    });
    diagnostics.layouts.push({device,path,...layout});assert.equal(layout.overflow,false,`${device} ${path}: overflow`);
    assert.equal(layout.headerLogos,1,path);assert.equal(layout.heroLogos,0,path);
-   if(name==='home'){assert.equal(layout.cards,5);assert.equal(layout.badges,0)}
+   if(name==='home'){
+    assert.equal(layout.cards,5);assert.equal(layout.badges,0);
+    const featured=page.locator('.featured-review');
+    assert.equal(await featured.count(),1);
+    assert.match(await featured.innerText(),/Katie Berry/);
+    const summary=featured.locator('summary');await summary.focus();
+    assert(await summary.evaluate(el=>el===document.activeElement));
+    await summary.press('Enter');
+    assert(await featured.locator('details').evaluate(el=>el.open));
+    assert.match(await featured.innerText(),/It made more of a difference than you probably realise/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await summary.press('Enter');
+    await featured.screenshot({path:join(evidence,`featured-katie-${device}.png`)});
+   }
    else if(name==='enquiry'){assert.equal(layout.badges,0)}
    else{
     assert.equal(layout.badges,1,path);assert.equal(layout.cards,0,path);assert.equal(layout.href,'/#reviews');assert.match(layout.text,/4\.6/);assert.match(layout.text,/23 Google reviews/);

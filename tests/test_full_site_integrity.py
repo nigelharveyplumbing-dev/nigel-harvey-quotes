@@ -46,6 +46,19 @@ class FullSiteIntegrityTests(unittest.TestCase):
         self.assertLess(len(image.content), 100000)
         self.assertEqual(self.client.get("/site-images/not-approved.webp").status_code, 404)
 
+    def test_featured_review_follows_meet_nigel_and_expands_without_javascript(self):
+        page = BeautifulSoup(self.client.get("/").text, "html.parser")
+        about = page.select_one("#about")
+        featured = about.find_next_sibling("section")
+        self.assertIn("featured-review-section", featured.get("class", []))
+        self.assertIn("Katie Berry", featured.text)
+        self.assertIn("His professionalism, work ethic, integrity and genuine care were exceptional.", featured.blockquote.text)
+        full = featured.select_one("details")
+        self.assertIsNotNone(full.summary)
+        self.assertNotIn("open", full.attrs)
+        self.assertIn("It made more of a difference than you probably realise.", full.text)
+        self.assertEqual(full.a["href"], "https://maps.google.com/maps?cid=10784369675639695050")
+
     def test_five_page_broad_plumbing_enquiry_routes(self):
         """Check balanced service links, quote paths and existing canonical URLs."""
         checks = {
