@@ -618,6 +618,14 @@ def render_service_page(service: dict, logo_html: str, request: Request | None =
         '<a href="/plumber-aldershot">Aldershot</a>, <a href="/plumber-camberley">Camberley</a> and nearby Surrey areas. '
         'For Guildford-specific information, see <a href="/emergency-plumber-guildford">urgent plumbing in Guildford</a>.</p></div>'
     ) if service["slug"] == "emergency-plumber-surrey" else ""
+    if urgent_detail and any(a.path == "/advice/how-to-turn-off-water" for a in plumbing_advice.visible_articles()):
+        urgent_detail = urgent_detail.replace(
+            "</div>",
+            '<p><strong>Water leaking and will not stop?</strong> Read the '
+            '<a href="/advice/how-to-turn-off-water">illustrated step-by-step guide to turning off your water safely</a> '
+            'before help arrives, if it is safe to follow the instructions.</p></div>',
+            1,
+        )
     return render_shared_public_page(f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(page_title)}</title><meta name="description" content="{escape(service['meta'])}"><meta name="keywords" content="{escape(service['keywords'])}"><link rel="canonical" href="{escape(canonical)}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(page_title)}"><meta property="og:description" content="{escape(service['meta'])}"><meta property="og:url" content="{escape(canonical)}"><script type="application/ld+json">{breadcrumb_schema}</script><script type="application/ld+json">{service_schema}</script></head>
 <body><div class="top"><div class="wrap nav"><div class="brand">Nigel Harvey Ltd<small>{escape(service['title'])}</small></div><div class="nav-actions"><a class="btn btn-light" href="tel:{escape(COMPANY_PHONE_TEL)}">Call Nigel</a><a class="btn btn-primary" href="/request-quote">Request a Quote</a><a class="btn btn-light" href="/">Home</a></div></div></div>
@@ -786,6 +794,14 @@ def render_local_service_location_page(service: dict, location: dict, logo_html:
             and any(article.path == "/advice/shower-replacement-waterproofing-rebuild"
                     for article in plumbing_advice.visible_articles())) else ""
     )
+    water_isolation_link_html = (
+        '<p><strong>Water leaking and not sure how to isolate it?</strong> '
+        'Read the <a href="/advice/how-to-turn-off-water">illustrated emergency water shut-off guide</a> '
+        'to recognise common stop taps and isolation valves. Only operate them if it is safe to do so.</p>'
+        if (service_slug == "emergency-plumber" or (service_slug, area_slug) == ("leak-repair", "guildford"))
+        and any(a.path == "/advice/how-to-turn-off-water" for a in plumbing_advice.visible_articles())
+        else ""
+    )
     # Helpful, genuinely service-specific follow-up guidance. These are not
     # claims about completed jobs in the named towns; do not fabricate local proof.
     focused_local_links = {
@@ -880,7 +896,7 @@ def render_local_service_location_page(service: dict, location: dict, logo_html:
         f'{related_links[0]} and {related_links[1]}.</p>'
     )
     priority_html = (f'<div class="wrap section"><h2>{escape(detail[0])}</h2><p>{escape(detail[1])}</p>'
-                     f'{whatsapp_html}{farnham_advice_html}{focused_links_html}{local_navigation_html}<p>For other domestic plumbing jobs, see <a href="/general-plumbing-surrey">general plumbing in Surrey</a> '
+                     f'{water_isolation_link_html}{whatsapp_html}{farnham_advice_html}{focused_links_html}{local_navigation_html}<p>For other domestic plumbing jobs, see <a href="/general-plumbing-surrey">general plumbing in Surrey</a> '
                      'or <a href="/request-quote">send the job details</a>.</p></div>') if detail else ""
     if service_slug == "bathroom-plumbing" and area_slug in {"woking", "leatherhead", "godalming"}:
         # Improve existing, relevant bathroom pages rather than creating overlapping town URLs.
