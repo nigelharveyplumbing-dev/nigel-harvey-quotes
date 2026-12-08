@@ -25,7 +25,7 @@ class SeoCleanupTests(unittest.TestCase):
         sitemap = ET.fromstring(self.client.get('/sitemap.xml').text)
         urls = sitemap.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
         titles, descriptions = [], []
-        self.assertEqual(len(urls), 82)
+        self.assertEqual(len(urls), 83)
         for loc in urls:
             path = loc.text.split('.co.uk', 1)[1]
             with self.subTest(path=path):
