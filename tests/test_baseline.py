@@ -1386,7 +1386,7 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
                     # Strip only the newly approved emergency guide cross-link
                     # before comparing the historical page golden bytes.
                     unchanged, advisory_count = re.subn(
-                        r'<p><strong>Water leaking and not sure how to isolate it\\?</strong>.*?</p>',
+                        r'<p><strong>Water leaking and not sure how to isolate it\?</strong>.*?</p>',
                         "", unchanged, count=1, flags=re.S,
                     )
                     self.assertEqual(advisory_count, 1)
