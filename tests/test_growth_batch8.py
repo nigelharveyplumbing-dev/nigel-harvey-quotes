@@ -39,7 +39,7 @@ class GrowthBatch8Tests(unittest.TestCase):
         for path in ['/', '/advice','/projects','/sitemap.xml','/plumber-guildford','/plumber-woking','/heating-repairs-surrey','/projects/ensuite-renovation-merrow-guildford']:
             r=self.client.get(path);self.assertEqual(r.status_code,200)
             self.assertNotIn(DRAFT,r.text)
-        self.assertEqual(self.client.get('/sitemap.xml').text.count('<loc>'),82)
+        self.assertEqual(self.client.get('/sitemap.xml').text.count('<loc>'),83)
         self.assertEqual(self.client.get('/advice/shower-replacement-waterproofing-rebuild').status_code,200)
 
     def test_private_owner_preview_has_safe_metadata_and_links(self):
@@ -111,8 +111,9 @@ class GrowthBatch8Tests(unittest.TestCase):
         assert_project_renderer_preserved(self, BASE)
         original=json.loads(subprocess.check_output(['git','show',BASE+':business/advice_content.json'],cwd=ROOT))
         current=json.loads((ROOT/'business/advice_content.json').read_text())
-        self.assertEqual(current,original);self.assertEqual(len(current),1)
-        draft=self.module.plumbing_advice.ARTICLES[1]
+        self.assertEqual(current[0],original[0]);self.assertEqual(len(current),2)
+        self.assertEqual(current[1]['slug'],'how-to-turn-off-water')
+        draft=next(a for a in self.module.plumbing_advice.ARTICLES if a.slug == DRAFT.removeprefix('/advice/'))
         self.assertEqual(draft.status,'draft')
         self.assertIsNone(draft.approved_at);self.assertIsNone(draft.published_at)
         self.assertEqual(draft.project_slugs,[])
