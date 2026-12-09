@@ -1,4 +1,4 @@
-// Full 82-route staging matrix; never submits forms or follows contact actions.
+// Full public-route staging matrix; never submits forms or follows contact actions.
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -44,7 +44,7 @@ try{
  assert.equal(sitemap.status,200);
  assert.match(sitemap.headers.get('x-robots-tag'),/noindex/);
  const urls=[...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,82);assert.equal(new Set(urls).size,82);
+ assert.equal(urls.length,83);assert.equal(new Set(urls).size,83);
  assert(urls.every(u=>new URL(u).origin===origin),'Staging sitemap origin');
  const paths=urls.map(u=>new URL(u).pathname);
  browser=await playwright.chromium.launch({headless:true,...(process.env.STAGE6_CHROMIUM_EXECUTABLE?{executablePath:process.env.STAGE6_CHROMIUM_EXECUTABLE}:{})});
@@ -110,7 +110,7 @@ try{
   diagnostics.viewports.push({device,width,height,pages:paths.length});await context.close();
  }
  assert.deepEqual(diagnostics.pageErrors,[]);assert.deepEqual(diagnostics.failures,[]);
- diagnostics.result='PASS';console.log(JSON.stringify({result:'PASS',pages:82,responsiveChecks:diagnostics.pages.length,origin}));
+ diagnostics.result='PASS';console.log(JSON.stringify({result:'PASS',pages:paths.length,responsiveChecks:diagnostics.pages.length,origin}));
 }finally{
  writeFileSync(join(evidence,'full-site-validation.json'),JSON.stringify(diagnostics,null,2));
  if(browser)await browser.close();if(server)await stopServer(server);
