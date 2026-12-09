@@ -10,12 +10,14 @@ from typing import Literal
 from pydantic import Field, model_validator
 from business import real_projects
 from business.real_projects import PublicRecord, ProjectLink, ProjectFAQ
+from business.water_isolation_illustrations import illustration_html
 
 ROOT = Path(__file__).resolve().parents[1]
 
 class AdviceSection(PublicRecord):
     heading: str = Field(min_length=1)
     paragraphs: list[str] = Field(min_length=1)
+    illustration: Literal["stopcock", "close_stopcock", "isolation_valve", "appliance_valve", "cold_tap", "contain_leak"] | None = None
 
 class Advice(PublicRecord):
     slug: str = Field(pattern=r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -158,7 +160,7 @@ def render_article(a, *, absolute_url, request=None, staging=False):
         project, image = photo
         content += '<figure class="advice-project-image">' + real_projects.image_html(project, image) + '<figcaption>' + escape(image.caption) + ' From the <a href="' + project.path + '">Merrow ensuite project</a>.</figcaption></figure>'
     for s in a.sections:
-        content += '<section><h2>' + escape(s.heading) + '</h2>' + ''.join('<p>' + escape(p) + '</p>' for p in s.paragraphs) + '</section>'
+        content += '<section><h2>' + escape(s.heading) + '</h2>' + (illustration_html(s.illustration) if s.illustration else '') + ''.join('<p>' + escape(p) + '</p>' for p in s.paragraphs) + '</section>'
     content += '<section class="advice-safety"><h2>Safety considerations</h2>' + ''.join('<p>' + escape(p) + '</p>' for p in a.safety) + '</section>'
     if a.faqs:
         content += '<section><h2>Homeowner questions</h2>' + ''.join('<h3>' + escape(f.question) + '</h3><p>' + escape(f.answer) + '</p>' for f in a.faqs) + '</section>'
@@ -172,7 +174,7 @@ def render_article(a, *, absolute_url, request=None, staging=False):
     html = real_projects.page_shell(a.seo_title, a.meta_description, absolute_url(a.path, request), content,
                                    noindex=draft or staging, schema=schema_graph(a, absolute_url, request),
                                    og_image=absolute_url(real_projects.image_path(*photo), request) if photo else None)
-    return html.replace('</style>', '.advice-story{max-width:850px;padding:40px 0 64px}.advice-story h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}.advice-story h2{margin-top:35px}.advice-story p{line-height:1.75}.advice-answer{background:#eef5f7;border-left:5px solid #d7a844;padding:12px 22px}.advice-safety{border:1px solid #b4c8ce;border-radius:8px;padding:5px 22px;margin:30px 0}.advice-story a{overflow-wrap:anywhere}.advice-project-image{margin:30px 0}.advice-project-image img{display:block;width:100%;height:auto}.advice-project-image figcaption{font-size:.9rem;line-height:1.6;padding-top:10px}</style>')
+    return html.replace('</style>', '.advice-story{max-width:850px;padding:40px 0 64px}.advice-story h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}.advice-story h2{margin-top:35px}.advice-story p{line-height:1.75}.advice-answer{background:#eef5f7;border-left:5px solid #d7a844;padding:12px 22px}.advice-safety{border:1px solid #b4c8ce;border-radius:8px;padding:5px 22px;margin:30px 0}.advice-story a{overflow-wrap:anywhere}.advice-project-image{margin:30px 0}.advice-project-image img{display:block;width:100%;height:auto}.advice-project-image figcaption{font-size:.9rem;line-height:1.6;padding-top:10px}.advice-instruction-figure{margin:18px 0 22px}.advice-instruction-figure svg{display:block;width:100%;height:auto;max-width:760px}.advice-instruction-figure figcaption{font-size:.88rem;line-height:1.6;color:#36576a;margin-top:8px}.advice-story section{scroll-margin-top:24px}</style>')
 
 def render_index(*, absolute_url, request=None, include_drafts=False, staging=False):
     content = '<section class="wrap project-index"><p class="kicker">Nigel Harvey Plumbing</p><h1>Plumbing advice</h1><p>Practical explanations to help you understand domestic plumbing problems and plan work.</p>'

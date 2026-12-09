@@ -1382,6 +1382,14 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
                 unchanged = re.sub(r'<br/?><a href="/projects">Real projects</a>', "",
                                    restore_private_nav_for_legacy_snapshot(rendered[name]))
                 unchanged = unchanged.replace('<a href="/advice">Plumbing Advice</a>', "", 1)
+                if name == "local":
+                    # Strip only the newly approved emergency guide cross-link
+                    # before comparing the historical page golden bytes.
+                    unchanged, advisory_count = re.subn(
+                        r'<p><strong>Water leaking and not sure how to isolate it\?</strong>.*?</p>',
+                        "", unchanged, count=1, flags=re.S,
+                    )
+                    self.assertEqual(advisory_count, 1)
                 if name in ("service", "local"):
                     # The only approved new markup is the compact live review badge.
                     badge = re.search(r'<div class="hero-review-badge">.*?</div>', unchanged, re.S)

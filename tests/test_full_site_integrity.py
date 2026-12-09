@@ -129,7 +129,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertIn("xml", r.headers.get("content-type", ""))
         urls = [e.text for e in ET.fromstring(r.text).iter(XMLNS + "loc")]
-        self.assertEqual(len(urls), 82)
+        self.assertEqual(len(urls), 83)
         self.assertEqual(len(urls), len(set(urls)), "Sitemap contains duplicates")
         self.assertTrue(all(u and u.startswith(ORIGIN + "/") for u in urls))
         return urls

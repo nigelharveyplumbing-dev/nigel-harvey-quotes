@@ -26,7 +26,7 @@ class PublicOwnerNavigationTests(unittest.TestCase):
         response=self.client.get('/sitemap.xml')
         self.assertEqual(response.status_code,200)
         urls=[x.text for x in ET.fromstring(response.text).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-        self.assertEqual(len(urls),82)
+        self.assertEqual(len(urls),83)
         for url in urls:
             path=url.split('.co.uk',1)[1]
             with self.subTest(page=path):
