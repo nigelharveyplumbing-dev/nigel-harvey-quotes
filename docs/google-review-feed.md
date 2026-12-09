@@ -20,9 +20,11 @@ to sign in to Windsor; the ChatGPT connector cannot disclose server credentials.
 same account as the connected Nigel Harvey Plumbing Business Profile; open
 Settings > API Access and retrieve your own secret API key. In the Render
 Dashboard for the existing `nigel-harvey-quotes` web service, add
-`WINDSOR_REVIEWS_API_KEY` to Environment while keeping the already-configured
-`GOOGLE_REVIEW_SOURCE=business_profile` and
-`WINDSOR_REVIEWS_ACCOUNT_ID=locations/7707747745090932311`. Save/redeploy
+`WINDSOR_REVIEWS_API_KEY` to Environment, and verify that the existing
+`GOOGLE_REVIEW_SOURCE` value is `business_profile` and
+`WINDSOR_REVIEWS_ACCOUNT_ID` value is `locations/7707747745090932311`.
+The environment-variable **names** were present on the service; their values
+were not readable through the connected management tool. Save/redeploy
 according to Render's service controls, then check that production displays a
 current 'Last checked' date **after** the deployment. Use server logs to verify
 the successful fetch without printing credentials. Do not paste or commit the
