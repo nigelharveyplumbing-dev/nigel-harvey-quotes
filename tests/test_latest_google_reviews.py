@@ -25,17 +25,22 @@ class LatestGoogleReviewsTests(unittest.TestCase):
         self.env.start()
         self.addCleanup(self.env.stop)
 
-    def test_checked_reviews_include_katie_first_and_full_text(self):
+    def test_checked_reviews_include_latest_three_and_full_katie_text(self):
         with patch.object(feed.requests, "get") as fetch:
             page = BeautifulSoup(feed.latest_reviews_html("https://maps.google.com/maps?cid=10784369675639695050"), "html.parser")
         fetch.assert_not_called()
         cards = page.select(".google-review-card")
         self.assertEqual(len(cards), 5)
-        self.assertEqual(cards[0].select_one("strong").text, "Katie Berry")
-        self.assertEqual(cards[1].select_one("strong").text, "Alex Bayman")
-        self.assertEqual(cards[0].select_one("details .review-text").text,
+        self.assertEqual(cards[0].select_one("strong").text, "Tim Chambers")
+        self.assertEqual(cards[1].select_one("strong").text, "Mafalda Mendonca")
+        self.assertEqual(cards[2].select_one("strong").text, "Darren McBride")
+        self.assertEqual(cards[3].select_one("strong").text, "Katie Berry")
+        self.assertEqual(cards[4].select_one("strong").text, "Alex Bayman")
+        self.assertEqual(cards[3].select_one("details .review-text").text,
                          next(r["text"] for r in feed.snapshot()["reviews"] if r["author"] == "Katie Berry"))
-        self.assertIn("11 Google reviews", page.text)
+        self.assertIn("14 Google reviews", page.text)
+        self.assertEqual(feed.snapshot()["count"], len(feed.snapshot()["reviews"]))
+        self.assertEqual(len({r["id"] for r in feed.snapshot()["reviews"]}), 14)
         self.assertIn("Last checked", page.text)
 
     def rows(self):

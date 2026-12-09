@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-11-29T00:00:36.100738+00:00",
+  "checked_at": "2026-12-09T10:55:42.988Z",
   "rating": 5,
-  "count": 11,
+  "count": 14,
   "reviews": [
     {
       "id": "AbFvOql43kjIaThrfBVa8EfsaXQn8pGgG1RM63-hdCRCAoB5wisHfv7LcQdB7CCbHCLmmIzkYxWp",
@@ -79,6 +79,27 @@
       "rating": 5,
       "text": "Following a devastating leak in our home, Nigel advised us on rerouting our pipework and worked tirelessly to refit our pipes, relocate our radiators and provide sound, knowledgeable advice on how best to protect our home against future leaks.\nHis professionalism, work ethic, integrity and genuine care were exceptional. Having previously been taken advantage of by other companies, finding someone as honest, trustworthy and hardworking as Nigel was an absolute blessing. Nothing was too much trouble, and his dedication to getting everything right was evident throughout.\nIf you're looking for a reliable, honest and highly skilled plumber who genuinely takes pride in his work, look no further. Nigel really is one in a million. We wouldn't hesitate to recommend him to anyone and will certainly be using him again in the future.\nThank you, Nigel. We're incredibly grateful for everything you did for us, particularly during what was such a difficult and stressful time. It made more of a difference than you probably realise.",
       "published_at": "2026-11-28T20:25:52.112558Z"
+    },
+    {
+      "id": "AbFvOql1IkuNNPMQCgJB7XlzQLuR-cJjXRVAae244amOxLS7AoSe3WFv3ZJQu9BvT6mHoWFAxcs5gA",
+      "author": "Darren McBride",
+      "rating": 5,
+      "text": "When confronted with a leak in our kitchen,  Nigel was determined to solve the problem. His knowledge and tenacity solved a potentially tricky problem for us.",
+      "published_at": "2026-12-02T16:46:02.445655Z"
+    },
+    {
+      "id": "AbFvOqlmE0tzQSLU3dbhjw4163ktEdD7by1NsxiBfTwzD8DkzLH3d7d3NuhVhaYCTu9iRbxyWoFZgw",
+      "author": "Mafalda Mendonca",
+      "rating": 5,
+      "text": "Big up Nigel. He was very punctual and very professional. He solved our clogged drains  and made sure to explain everything that was going on. He even said the coffee I made him was the best he had ever had. 10/10 Nigel. Might just clog my drain on purpose just to have a chat. Jk.",
+      "published_at": "2026-12-06T12:46:07.706357Z"
+    },
+    {
+      "id": "AbFvOqlrIS4Hi1GIwOKfP7pCpDjR1QtpjArZri9-gObV8W5WBuD2rhvOpkENrAn82tX7fq0dXDRBJQ",
+      "author": "Tim Chambers",
+      "rating": 5,
+      "text": "Nigel came out to quote for our job in the evening, and fit us in on a Saturday, fixing leaks in both of our bathrooms, one of which was straightforward but the other needed a bit more testing to work out the problem. Both leaks fixed and a very happy customer, thank you!",
+      "published_at": "2026-12-08T19:42:05.591930Z"
     }
   ]
 }
