@@ -1506,12 +1506,12 @@ def robots_txt(request: Request):
 @app.get("/sitemap.xml")
 def sitemap_xml(request: Request):
     urls = ["/", "/request-quote"]
-    urls.extend(f"/plumber-{item['slug']}" for item in LOCATION_PAGES + public_pages.SOUTH_WEST_LONDON_PAGES if location_policy.overview_active(item["slug"]))
+    urls.extend(f"/plumber-{item['slug']}" for item in LOCATION_PAGES + public_pages.SOUTH_WEST_LONDON_PAGES)
     urls.extend(f"/{item['slug']}" for item in SERVICE_PAGES if f"/{item['slug']}" not in location_policy.CONSOLIDATED_SERVICES)
     urls.extend(
         f"/{service['slug']}-{location['slug']}"
         for service in LOCAL_SERVICE_PAGES
-        for location in LOCATION_PAGES if location["slug"] != "farnborough" and location_policy.service_active(location["slug"])
+        for location in LOCATION_PAGES if location["slug"] != "farnborough"
     )
     body = "".join(f"<url><loc>{escape(absolute_url(url, request))}</loc></url>" for url in urls)
     body += "".join(f"<url><loc>{escape(absolute_url(path, request))}</loc><lastmod>{updated}</lastmod></url>"
