@@ -21,7 +21,8 @@ class FocusedIndexingReview(unittest.TestCase):
     def page(self, path):
         response = self.client.get(path)
         self.assertEqual(response.status_code, 200, path)
-        self.assertNotIn("noindex", response.headers.get("x-robots-tag", "").lower())
+        paused = path.rsplit("-", 1)[-1] in {"leatherhead", "godalming", "fairlands", "woking", "farnham"}
+        self.assertEqual("noindex" in response.headers.get("x-robots-tag", "").lower(), paused)
         return BeautifulSoup(response.text, "html.parser")
 
     def test_confirmed_pages_have_self_canonical_and_distinct_helpful_copy(self):
@@ -131,17 +132,23 @@ class FocusedIndexingReview(unittest.TestCase):
                      "/general-plumbing-surrey",
                      "/bathroom-plumbing-surrey"):
             with self.subTest(path=path):
-                page=self.page(path)
+                target = {"/emergency-plumber-surrey": "/emergency-plumber-guildford",
+                          "/bathroom-plumbing-surrey": "/bathroom-plumbing-guildford"}.get(path, path)
+                if target != path:
+                    redirect = self.client.get(path, follow_redirects=False)
+                    self.assertEqual(redirect.status_code, 301)
+                    self.assertEqual(redirect.headers["location"], target)
+                page=self.page(target)
                 self.assertEqual(page.select_one('link[rel="canonical"]')['href'],
-                                 "https://www.nigelharveyplumbing.co.uk"+path)
+                                 "https://www.nigelharveyplumbing.co.uk"+target)
 
     def test_sitemap_does_not_gain_or_lose_urls_or_expose_private_app(self):
         xml = self.client.get("/sitemap.xml").text
         # Disposable browser fixtures intentionally make 4 published advice/project
         # records into private drafts; this leaves 78 instead of the live 82.
-        self.assertEqual(xml.count("<loc>"), 78)
+        self.assertEqual(xml.count("<loc>"), 19)
         for slug in ("/leak-repair-leatherhead","/toilet-repair-godalming","/toilet-repair-fairlands"):
-            self.assertIn("https://www.nigelharveyplumbing.co.uk"+slug+"</loc>",xml)
+            self.assertNotIn("https://www.nigelharveyplumbing.co.uk"+slug+"</loc>",xml)
         self.assertNotIn("/app</loc>",xml)
         self.assertNotIn("/api/",xml)
         self.assertIn("Disallow: /app",self.client.get("/robots.txt").text)
