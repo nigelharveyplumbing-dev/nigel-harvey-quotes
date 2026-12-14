@@ -1,6 +1,6 @@
 """Public SEO location policy; retained content is never deleted."""
-ACTIVE_OVERVIEW_AREAS = frozenset({"guildford", "merrow"})
-ACTIVE_SERVICE_AREAS = frozenset({"guildford"})
+ACTIVE_OVERVIEW_AREAS = frozenset({"guildford", "merrow", "burpham"})
+ACTIVE_SERVICE_AREAS = frozenset({"guildford", "burpham"})
 CONSOLIDATED_SERVICES = {
     "/emergency-plumber-surrey": "/emergency-plumber-guildford",
     "/bathroom-plumbing-surrey": "/bathroom-plumbing-guildford",
