@@ -113,7 +113,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
                 self.assertEqual(page.select_one('link[rel="canonical"]')["href"],
                                  ORIGIN + path)
                 links = {link.get("href") for link in page.select("a[href]")}
-                self.assertTrue({related_area, "/bathroom-plumbing-surrey",
+                self.assertTrue({related_area, "/bathroom-plumbing-guildford",
                                  "/request-quote"} <= links)
                 self.assertNotIn("Gas Safe registered", response.text)
         for path in ("/plumber-guildford", "/plumber-woking", "/general-plumbing-surrey",
