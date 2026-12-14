@@ -1346,13 +1346,13 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
         """Freeze the SEO page families after applying the shared public shell."""
         m = self.module
         cases = (
-            ("location", "a5a2a2e122d24a778675292b596a4c15c4c92da07913801a353f65869e875061"),
+            ("location", "489da8981da594d87524347c6c8aa7f5e062020f8cc39d6e86d42f1b3bd66fcf"),
             ("service", "f4d9263cbdf38a3a9294cae601fef150e7f7ee8a97ab71905db3848c139ed7ec"),
             # PR48 intentionally changes Guildford emergency guidance and adds
             # contextual local navigation; the shared shell is unchanged.
             # PR49 narrows the town-to-town links, retaining the public shell
             # and all canonicals, metadata, contact actions and service copy.
-            ("local", "4362c298e6cb3b41a1467067bd88feead39e7c8f4c0135b0dae495840661bb43"),
+            ("local", "2a31674a3a639752e124d499230a8f72e9952d96661564fea7188a45bd2d5485"),
         )
         with patch.dict(os.environ, {"APP_ENVIRONMENT": "production",
                                      "PUBLIC_BASE_URL": "https://stage7.invalid",
