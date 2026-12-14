@@ -80,7 +80,7 @@ class GrowthBatchTests(unittest.TestCase):
         self.assertEqual(c.get("/plumber-not-real").status_code, 404)
         self.assertEqual(c.get("/leak-repair-farnborough").status_code, 404)
         sitemap = c.get("/sitemap.xml").text
-        self.assertNotIn("/plumber-farnborough", sitemap)
+        self.assertIn("/plumber-farnborough", sitemap)
         self.assertNotIn("/leak-repair-farnborough", sitemap)
         self.assertNotIn("/emergency-plumber-surrey", sitemap)
         self.assertIn("/emergency-plumber-guildford", sitemap)
@@ -105,7 +105,7 @@ class GrowthBatchTests(unittest.TestCase):
         with patch.object(m, "_google_reviews_html", return_value='<h2>Customer reviews</h2>'):
             sitemap = ElementTree.fromstring(c.get("/sitemap.xml").text)
             paths = [urlsplit(loc.text).path for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-            self.assertEqual(len(paths), 19)
+            self.assertEqual(len(paths), 76)
             for path in paths:
                 with self.subTest(path=path):
                     response = c.get(path)
