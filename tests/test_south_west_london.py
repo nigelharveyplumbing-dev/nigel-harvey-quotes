@@ -72,10 +72,10 @@ class SouthWestLondonTests(unittest.TestCase):
     def test_only_six_overviews_added_to_sitemap_without_service_matrix(self):
         xml=self.client.get('/sitemap.xml').text
         for slug in AREAS:
-            self.assertEqual(xml.count('/plumber-'+slug+'</loc>'),0)
+            self.assertEqual(xml.count('/plumber-'+slug+'</loc>'),1)
             response = self.client.get('/plumber-'+slug)
             self.assertEqual(response.status_code, 200)
-            self.assertIn('noindex', response.headers.get('x-robots-tag', '').lower())
+            self.assertNotIn('noindex', response.headers.get('x-robots-tag', '').lower())
             for service in ['toilet-repair','leak-repair','bathroom-plumbing','emergency-plumber']:
                 self.assertNotIn('/'+service+'-'+slug+'</loc>',xml)
                 self.assertEqual(self.client.get('/'+service+'-'+slug).status_code,404)
