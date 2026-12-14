@@ -1352,7 +1352,7 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
             # contextual local navigation; the shared shell is unchanged.
             # PR49 narrows the town-to-town links, retaining the public shell
             # and all canonicals, metadata, contact actions and service copy.
-            ("local", "ad8567684cd71dc63acbfe073d0c16c3104992e733a79103628ce36b8564ac24"),
+            ("local", "5dcc7df6c71ec2bfed5b61b69620089c6da5d5e3f0d3b1791cccb1fd117363ad"),
         )
         with patch.dict(os.environ, {"APP_ENVIRONMENT": "production",
                                      "PUBLIC_BASE_URL": "https://stage7.invalid",
