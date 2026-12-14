@@ -34,7 +34,7 @@ let browser;
 const auth='Basic '+Buffer.from(credentials.username+':'+credentials.password).toString('base64');
 try{
  for(let i=0;i<100;i++){
-  try{if((await fetch(origin,{headers:{Authorization:auth}})).ok)break}catch{}
+  try{if((await fetch(origin,{headers:{Authorization:authorization}})).ok)break}catch{}
   if(server?.exitCode!==null&&server?.exitCode!==undefined)throw Error('Staging server exited');
   if(i===99)throw Error('Staging server did not start');
   await new Promise(r=>setTimeout(r,100));
@@ -44,8 +44,8 @@ try{
  assert.equal(sitemap.status,200);
  assert.match(sitemap.headers.get('x-robots-tag'),/noindex/);
  const urls=[...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,24);assert.equal(new Set(urls).size,24);
- assert(!urls.some(u=>['/plumber-woking','/plumber-godalming','/bathroom-plumbing-surrey','/emergency-plumber-surrey'].includes(new URL(u).pathname)));
+ assert.equal(urls.length,81);assert.equal(new Set(urls).size,81);
+ assert(!urls.some(u=>['/bathroom-plumbing-surrey','/emergency-plumber-surrey'].includes(new URL(u).pathname)));
  assert(urls.every(u=>new URL(u).origin===origin),'Staging sitemap origin');
  const towns=['guildford','woking','farnham','godalming','camberley','aldershot','leatherhead','epsom','farnborough','fairlands','worplesdon','merrow','burpham','shalford'];
  const london=['richmond','kingston','wimbledon','putney','merton','morden'];
@@ -98,7 +98,7 @@ try{
     quoteLinks:document.querySelectorAll('a[href^="/request-quote"]').length,
     phoneLinks:document.querySelectorAll('a[href^="tel:"]').length,
     wrongPhones:[...document.querySelectorAll('a[href^="tel:"],a[href*="wa.me/"]')].map(a=>a.getAttribute('href')).filter(h=>!(/07466428181|447466428181/.test(h))),
-    oldPhone:/07595\\s?725547|447595725547/.test(document.body.innerText),
+    oldPhone:/07595\s?725547|447595725547/.test(document.body.innerText),
     clippedHeadings:[...document.querySelectorAll('h1,h2,h3')].filter(x=>{
      const r=x.getBoundingClientRect();return r.width>0&&(r.left< -1||r.right>innerWidth+1);
     }).map(x=>x.textContent),
