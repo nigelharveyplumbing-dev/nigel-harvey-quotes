@@ -74,12 +74,12 @@ def public_business_entity(canonical_home: str) -> dict:
         "telephone": "+44" + COMPANY_PHONE_TEL[1:],
         "email": COMPANY_EMAIL,
         "location": {"@type": "Place", "name": "Guildford, Surrey"},
-        "areaServed": ["Guildford", "Woking", "Farnham", "Godalming", "Camberley", "Aldershot", "Leatherhead", "Epsom", "Farnborough", "West Horsley", "Weybridge", "Cobham", "Surrey", "South West London"] + [item["name"] for item in SOUTH_WEST_LONDON_PAGES],
+        "areaServed": ["Guildford", "Burpham", "Merrow"],
         "url": canonical_home,
         "logo": {"@type": "ImageObject", "url": canonical_home + "site-images/nigel-harvey-logo.png", "width": 430, "height": 130},
         "hasMap": GOOGLE_BUSINESS_PROFILE_URL,
         "sameAs": [GOOGLE_BUSINESS_PROFILE_URL],
-        "description": "Nigel Harvey Plumbing is a Guildford-based domestic plumbing service operated by Nigel Harvey, covering Surrey and nearby areas for general plumbing, bathrooms, leaks, pipework and repairs, with out-of-hours emergency callouts subject to availability.",
+        "description": "Nigel Harvey Plumbing is a Guildford-based domestic plumbing service operated by Nigel Harvey, providing local Guildford general plumbing, bathrooms, leaks, pipework and repairs, with out-of-hours emergency callouts subject to availability.",
     }
 
 
