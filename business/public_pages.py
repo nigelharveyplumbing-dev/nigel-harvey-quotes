@@ -575,7 +575,7 @@ def render_service_page(service: dict, logo_html: str, request: Request | None =
     page_title = {
         "emergency-plumber-surrey": "Emergency Plumbing in Surrey",
         "general-plumbing-surrey": "General Plumbing in Guildford",
-        "heating-repairs-surrey": "Radiator & Heating Repairs in Guildford",
+        "heating-repairs-surrey": "Radiator Repairs Guildford",
     }.get(service["slug"], service["title"]) + " | Nigel Harvey Plumbing"
     canonical = absolute_url(f"/{service['slug']}", request)
     breadcrumb_schema = json.dumps({
@@ -934,7 +934,7 @@ def render_local_service_location_page(service: dict, location: dict, logo_html:
         priority_html += (
             '<div class="wrap section"><h2>Emergency and out-of-hours plumbing</h2>'
             '<p>For a time-sensitive leak or burst pipe, call Nigel with your postcode, where water is escaping and what you have safely isolated. '
-            'Overnight attendance is not guaranteed. Response and timing depend on availability and the problem. '
+            'Overnight attendance is not guaranteed. Attendance is subject to availability, and Nigel may not answer immediately. '
             'An online enquiry can provide details, but calling is better for urgent problems.</p></div>'
         )
     if area_slug == "guildford" and service_slug == "bathroom-plumbing":
