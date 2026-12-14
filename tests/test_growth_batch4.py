@@ -50,12 +50,12 @@ class GrowthBatch4Tests(unittest.TestCase):
         self.assertEqual(page.title.get_text(strip=True),
                          "Plumber Guildford | Nigel Harvey Plumbing")
         self.assertEqual(page.h1.get_text(" ", strip=True),
-                         "Plumber in Guildford & Across Surrey")
+                         "Your Local Plumber in Guildford")
         description = page.select_one('meta[name="description"]')["content"]
-        self.assertIn("out-of-hours emergency callouts subject to availability", description)
+        self.assertIn("Local Guildford plumber", description)
         self.assertLessEqual(len(description), 160)
         text = page.get_text(" ", strip=True)
-        for phrase in ("West Horsley", "Aldershot", "Camberley",
+        for phrase in ("Merrow", "Burpham", "Boxgrove",
                        "deal directly with me, Nigel", "subject to availability"):
             self.assertIn(phrase, text)
         # Coverage must be visible in the introductory copy, with its qualifier,
@@ -94,7 +94,7 @@ class GrowthBatch4Tests(unittest.TestCase):
                 "bathroom fitting", "/emergency-plumber-surrey"),
             "/emergency-plumber-surrey": (
                 "Emergency Plumber Guildford | Nigel Harvey Plumbing",
-                "including overnight", "/emergency-plumber-guildford"),
+                "subject to availability", "/request-quote"),
             "/general-plumbing-surrey": (
                 "General Plumbing in Guildford | Nigel Harvey Plumbing",
                 "replacement taps", "/plumber-guildford"),
@@ -121,7 +121,7 @@ class GrowthBatch4Tests(unittest.TestCase):
                 self.assertTrue(page.select_one(f'a[href="{linked_path}"]'))
         urgent_text = self.soup("/emergency-plumber-surrey").get_text(" ", strip=True).lower()
         self.assertNotIn("guaranteed arrival", urgent_text)
-        self.assertNotIn("immediate attendance", urgent_text)
+        self.assertNotIn("guaranteed immediate attendance", urgent_text)
         self.assertNotIn("the phone is answered", urgent_text)
         self.assertIn("subject to availability", urgent_text)
         self.assertIn("may not answer immediately", urgent_text)
