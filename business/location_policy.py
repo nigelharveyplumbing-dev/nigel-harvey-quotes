@@ -1,0 +1,16 @@
+"""Public SEO location policy; retained content is never deleted."""
+ACTIVE_OVERVIEW_AREAS = frozenset({"guildford", "merrow"})
+ACTIVE_SERVICE_AREAS = frozenset({"guildford"})
+CONSOLIDATED_SERVICES = {
+    "/emergency-plumber-surrey": "/emergency-plumber-guildford",
+    "/bathroom-plumbing-surrey": "/bathroom-plumbing-guildford",
+}
+
+def overview_active(area: str) -> bool:
+    return area.lower() in ACTIVE_OVERVIEW_AREAS
+
+def service_active(area: str) -> bool:
+    return area.lower() in ACTIVE_SERVICE_AREAS
+
+def indexing_headers(active: bool) -> dict:
+    return {} if active else {"X-Robots-Tag": "noindex, follow"}
