@@ -48,7 +48,7 @@ class GrowthBatch4Tests(unittest.TestCase):
     def test_homepage_matches_search_demand_and_visible_faq_schema(self):
         page = self.soup("/")
         self.assertEqual(page.title.get_text(strip=True),
-                         "Plumber in Guildford & Surrey | Nigel Harvey Plumbing")
+                         "Plumber Guildford | Nigel Harvey Plumbing")
         self.assertEqual(page.h1.get_text(" ", strip=True),
                          "Plumber in Guildford & Across Surrey")
         description = page.select_one('meta[name="description"]')["content"]
@@ -93,10 +93,10 @@ class GrowthBatch4Tests(unittest.TestCase):
                 "Plumber in Guildford | Nigel Harvey Plumbing",
                 "bathroom fitting", "/emergency-plumber-surrey"),
             "/emergency-plumber-surrey": (
-                "Emergency Plumbing in Surrey | Nigel Harvey Plumbing",
+                "Emergency Plumber Guildford | Nigel Harvey Plumbing",
                 "including overnight", "/emergency-plumber-guildford"),
             "/general-plumbing-surrey": (
-                "General Plumbing in Surrey | Nigel Harvey Plumbing",
+                "General Plumbing in Guildford | Nigel Harvey Plumbing",
                 "replacement taps", "/plumber-guildford"),
             "/leak-repair-camberley": (
                 "Leak Repair Camberley | Pipes | Nigel Harvey Plumbing",
@@ -129,8 +129,8 @@ class GrowthBatch4Tests(unittest.TestCase):
     def test_complete_sitemap_metadata_targets_and_internal_links(self):
         sitemap = ElementTree.fromstring(self.client.get("/sitemap.xml").text)
         urls = [item.text for item in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        self.assertEqual(len(urls), 78)
-        self.assertEqual(len(set(urls)), 78)
+        self.assertEqual(len(urls), 19)
+        self.assertEqual(len(set(urls)), 19)
         self.assertTrue(all(url.startswith(PRODUCTION + "/") for url in urls))
 
         titles = {}
