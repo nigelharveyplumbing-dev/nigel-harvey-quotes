@@ -61,12 +61,12 @@ class GrowthBatch4Tests(unittest.TestCase):
         # Coverage must be visible in the introductory copy, with its qualifier,
         # rather than only appearing in a distant section or machine metadata.
         hero = page.select_one("section.hero").get_text(" ", strip=True)
-        self.assertIn("Over 20 years of plumbing experience", hero)
-        self.assertIn("South West London", hero)
-        self.assertIn("regularly travel to Wimbledon", hero)
+        self.assertIn("over 20 years of plumbing experience", hero)
+        self.assertNotIn("South West London", hero)
+        self.assertIn("Based in Guildford", hero)
         self.assertIn("subject to availability", hero)
-        for path in ("/plumber-guildford", "/plumber-aldershot", "/plumber-camberley",
-                     "/emergency-plumber-surrey", "/leak-repair-guildford"):
+        for path in ("/plumber-merrow", "/plumber-burpham",
+                     "/emergency-plumber-guildford", "/leak-repair-guildford"):
             self.assertTrue(page.select_one(f'a[href="{path}"]'), path)
 
         schemas = [json.loads(tag.get_text())
@@ -76,8 +76,8 @@ class GrowthBatch4Tests(unittest.TestCase):
         self.assertEqual(business["name"], "Nigel Harvey Plumbing")
         self.assertEqual(business["legalName"], "Nigel Harvey Ltd")
         self.assertIn("operated by Nigel Harvey", business["description"])
-        self.assertIn("West Horsley", business["areaServed"])
-        self.assertIn("South West London", business["areaServed"])
+        self.assertIn("Guildford", business["areaServed"])
+        self.assertNotIn("South West London", business["areaServed"])
         self.assertNotIn("openingHoursSpecification", business)
         visible_questions = [item.get_text(" ", strip=True)
                              for item in page.select("section.faq details summary")]
@@ -92,7 +92,7 @@ class GrowthBatch4Tests(unittest.TestCase):
             "/plumber-guildford": (
                 "Plumber in Guildford | Nigel Harvey Plumbing",
                 "bathroom fitting", "/emergency-plumber-surrey"),
-            "/emergency-plumber-surrey": (
+            "/emergency-plumber-guildford": (
                 "Emergency Plumber Guildford | Nigel Harvey Plumbing",
                 "subject to availability", "/request-quote"),
             "/general-plumbing-surrey": (
