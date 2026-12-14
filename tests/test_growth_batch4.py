@@ -91,7 +91,7 @@ class GrowthBatch4Tests(unittest.TestCase):
         expectations = {
             "/plumber-guildford": (
                 "Plumber in Guildford | Nigel Harvey Plumbing",
-                "bathroom fitting", "/emergency-plumber-surrey"),
+                "bathroom fitting", "/emergency-plumber-guildford"),
             "/emergency-plumber-guildford": (
                 "Emergency Plumber Guildford | Nigel Harvey Plumbing",
                 "subject to availability", "/request-quote"),
