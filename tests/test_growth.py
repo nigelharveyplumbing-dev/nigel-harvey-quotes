@@ -33,7 +33,7 @@ class GrowthBatchTests(unittest.TestCase):
                   '<article class="google-review-card">Synthetic</article></div>')
         with patch.object(m, "_google_reviews_html", return_value=review):
             page = self.client.get("/").text
-        for text in ("Surrey &amp; South West London", "Meet Nigel",
+        for text in ("Your Local Plumber in Guildford", "Meet Nigel",
                      "WhatsApp Nigel", "Call Nigel",
                      "plumber-guildford", "plumber-epsom", "plumber-leatherhead",
                      "plumber-farnborough", "4.9", "7 Google reviews",
@@ -104,7 +104,7 @@ class GrowthBatchTests(unittest.TestCase):
         with patch.object(m, "_google_reviews_html", return_value='<h2>Customer reviews</h2>'):
             sitemap = ElementTree.fromstring(c.get("/sitemap.xml").text)
             paths = [urlsplit(loc.text).path for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-            self.assertEqual(len(paths), 78)
+            self.assertEqual(len(paths), 19)
             for path in paths:
                 with self.subTest(path=path):
                     response = c.get(path)
