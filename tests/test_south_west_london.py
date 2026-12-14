@@ -63,16 +63,19 @@ class SouthWestLondonTests(unittest.TestCase):
             self.assertTrue(service['provider']['@id'].endswith('/#business'))
             self.assertNotIn('address',service);self.assertNotIn('openingHours',service)
 
-    def test_homepage_links_to_all_six_confirmed_areas(self):
+    def test_homepage_does_not_promote_paused_london_areas(self):
         home=BeautifulSoup(self.client.get('/').text,'html.parser')
         areas=home.select_one('#areas')
-        self.assertIn('South West London plumbing enquiries',areas.get_text())
-        for slug in AREAS:self.assertEqual(len(areas.select(f'a[href="/plumber-{slug}"]')),1)
+        self.assertIn('Guildford',areas.get_text())
+        for slug in AREAS:self.assertEqual(len(areas.select(f'a[href="/plumber-{slug}"]')),0)
 
     def test_only_six_overviews_added_to_sitemap_without_service_matrix(self):
         xml=self.client.get('/sitemap.xml').text
         for slug in AREAS:
-            self.assertEqual(xml.count('/plumber-'+slug+'</loc>'),1)
+            self.assertEqual(xml.count('/plumber-'+slug+'</loc>'),0)
+            response = self.client.get('/plumber-'+slug)
+            self.assertEqual(response.status_code, 200)
+            self.assertIn('noindex', response.headers.get('x-robots-tag', '').lower())
             for service in ['toilet-repair','leak-repair','bathroom-plumbing','emergency-plumber']:
                 self.assertNotIn('/'+service+'-'+slug+'</loc>',xml)
                 self.assertEqual(self.client.get('/'+service+'-'+slug).status_code,404)
@@ -85,22 +88,22 @@ class SouthWestLondonTests(unittest.TestCase):
             self.assertTrue(all(link['href']=='/request-quote' for link in links))
             self.assertIn('next.searchParams.set',str(self.page(slug)))
 
-    def test_mobile_homepage_short_copy_keeps_surrey_and_london(self):
+    def test_mobile_homepage_short_copy_focuses_on_guildford(self):
         home = BeautifulSoup(self.client.get('/').text, 'html.parser')
         hero = home.select_one('section.hero .hero-copy')
         self.assertIsNotNone(hero)
-        self.assertEqual(hero.h1.get_text(), 'Plumber in Guildford & Across Surrey')
-        self.assertIn('Also serving South West London, including Wimbledon', hero.get_text())
-        self.assertIn('regularly travel to Wimbledon', hero.get_text())
+        self.assertEqual(hero.h1.get_text(), 'Your Local Plumber in Guildford')
+        self.assertNotIn('Also serving South West London, including Wimbledon', hero.get_text())
+        self.assertIn('Guildford', hero.get_text())
         self.assertLess(len(hero.select('p')[1].get_text()), 310)
         self.assertEqual([a.get_text(strip=True) for a in hero.select('.actions a')],
                          ['Get a Quote', 'WhatsApp Nigel', 'Call Nigel'])
         self.assertIn('subject to availability', hero.select_one('.hero-availability').get_text())
         self.assertLess(str(hero).index('class="actions"'),
                         str(hero).index('class="hero-availability"'))
-        self.assertIn('/plumber-wimbledon', [a['href'] for a in hero.select('a[href^="/plumber-"]')])
+        self.assertNotIn('/plumber-wimbledon', [a['href'] for a in hero.select('a[href^="/plumber-"]')])
         self.assertEqual(home.select_one('title').get_text(),
-                         'Plumber in Guildford & Surrey | Nigel Harvey Plumbing')
+                         'Plumber Guildford | Nigel Harvey Plumbing')
         self.assertEqual(home.select_one('link[rel="canonical"]')['href'],
                          'https://www.nigelharveyplumbing.co.uk/')
 
