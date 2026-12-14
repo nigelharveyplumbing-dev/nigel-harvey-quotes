@@ -152,6 +152,22 @@ class FullSiteIntegrityTests(unittest.TestCase):
         self.assertTrue(all(u and u.startswith(ORIGIN + "/") for u in urls))
         return urls
 
+    def test_lower_contact_ctas_have_all_three_contact_options(self):
+        checked = 0
+        for url in self.sitemap():
+            path = url[len(ORIGIN):]
+            page = BeautifulSoup(self.client.get(path).text, "html.parser")
+            for group in page.select("main .cta-blue .actions, main .cta .actions, main .cta .nav-actions"):
+                if not (group.select_one('a[href="/request-quote"]') and group.select_one('a[href^="tel:"]')):
+                    continue
+                with self.subTest(page=path):
+                    self.assertEqual([a.get_text(" ", strip=True) for a in group.select("a")],
+                                     ["Get a Quote", "WhatsApp Nigel", "Call Nigel"])
+                    self.assertTrue(group.select_one('a[href^="https://wa.me/447466428181?"]'))
+                    self.assertTrue(group.select_one('a[href="tel:07466428181"]'))
+                    checked += 1
+        self.assertGreater(checked, 0)
+
     def test_all_active_public_routes_are_indexable_and_self_canonical(self):
         titles, descriptions, h1s = [], [], []
         for url in self.sitemap():
