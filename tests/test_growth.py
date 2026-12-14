@@ -46,7 +46,7 @@ class GrowthBatchTests(unittest.TestCase):
         self.assertNotIn("Illustrative stock photography; this is not a completed", page)
         self.assertIn("landing_page", page)
         self.assertIn("utm_campaign", page)
-        self.assertIn("https://wa.me/447595725547?text=Hi%20Nigel", page)
+        self.assertIn("https://wa.me/447466428181?text=Hi%20Nigel", page)
         self.assertIn('<a href="#reviews"', page)
         with patch.object(m, "_google_reviews_html", return_value='<h2>Customer reviews</h2>'):
             fallback = self.client.get("/").text
@@ -55,12 +55,12 @@ class GrowthBatchTests(unittest.TestCase):
 
     def test_website_contact_links(self):
         from business import website_contact
-        self.assertEqual(website_contact.whatsapp_url("07595 725547", "Hi Nigel, plumbing job"),
-                         "https://wa.me/447595725547?text=Hi%20Nigel%2C%20plumbing%20job")
-        self.assertEqual(website_contact.whatsapp_url("+44 7595 725547", "Photo?"),
-                         "https://wa.me/447595725547?text=Photo%3F")
+        self.assertEqual(website_contact.whatsapp_url("07466 428181", "Hi Nigel, plumbing job"),
+                         "https://wa.me/447466428181?text=Hi%20Nigel%2C%20plumbing%20job")
+        self.assertEqual(website_contact.whatsapp_url("+44 7466 428181", "Photo?"),
+                         "https://wa.me/447466428181?text=Photo%3F")
         self.assertEqual(website_contact.whatsapp_url("0044 7595 725547", "Hello"),
-                         "https://wa.me/447595725547?text=Hello")
+                         "https://wa.me/447466428181?text=Hello")
 
     def test_service_and_location_hierarchy(self):
         c = self.client
