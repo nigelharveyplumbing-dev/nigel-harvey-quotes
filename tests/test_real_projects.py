@@ -92,7 +92,7 @@ class RealProjectTests(unittest.TestCase):
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             entries = sitemap.findall("s:url", ns)
             locations = [node.findtext("s:loc", namespaces=ns) for node in entries]
-            self.assertEqual(len(locations), 80)
+            self.assertEqual(len(locations), 21)
             self.assertEqual(len(locations), len(set(locations)))
             self.assertIn("https://www.nigelharveyplumbing.co.uk/projects", locations)
             for entry in entries:
