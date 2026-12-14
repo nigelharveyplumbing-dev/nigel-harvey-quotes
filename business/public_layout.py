@@ -121,8 +121,8 @@ def render_shared_public_page(html: str) -> str:
     else:
         main["id"] = "main"
 
-    # Normalize service and location hero contacts, leaving body links intact.
-    for actions in main.select(".hero-copy .actions, .hero-card .nav-actions"):
+    # Normalize hero and lower CTA contact groups, leaving ordinary body links intact.
+    for actions in main.select(".hero-copy .actions, .hero-card .nav-actions, .cta-blue .actions, .cta .actions, .cta .nav-actions"):
         if not (actions.select_one('a[href="/request-quote"]') and actions.select_one('a[href^="tel:"]')):
             continue
         actions["class"] = ["actions", "hero-contact-actions"]
