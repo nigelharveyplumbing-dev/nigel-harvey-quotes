@@ -34,7 +34,7 @@ let browser;
 const auth='Basic '+Buffer.from(credentials.username+':'+credentials.password).toString('base64');
 try{
  for(let i=0;i<100;i++){
-  try{if((await fetch(origin,{headers:{Authorization:authorization}})).ok)break}catch{}
+  try{if((await fetch(origin,{headers:{Authorization:auth}})).ok)break}catch{}
   if(server?.exitCode!==null&&server?.exitCode!==undefined)throw Error('Staging server exited');
   if(i===99)throw Error('Staging server did not start');
   await new Promise(r=>setTimeout(r,100));
