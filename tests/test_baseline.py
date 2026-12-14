@@ -1347,7 +1347,7 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
         m = self.module
         cases = (
             ("location", "89bd2ad9df268868e555b1aa0d048d11c098efa45ba72a87f30820849da9a5cb"),
-            ("service", "527536da3d5f36e94ab776f0884351e625688101faf945e90a56c2c787c11765"),
+            ("service", "bee5a229d5d421682ee36c392bdac841243de49c9c692d24eff4eb44b20cfdef"),
             # PR48 intentionally changes Guildford emergency guidance and adds
             # contextual local navigation; the shared shell is unchanged.
             # PR49 narrows the town-to-town links, retaining the public shell
