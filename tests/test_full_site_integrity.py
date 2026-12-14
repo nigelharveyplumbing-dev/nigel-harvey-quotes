@@ -182,10 +182,17 @@ class FullSiteIntegrityTests(unittest.TestCase):
         self.assertEqual(len(h1s), len(set(h1s)), "Duplicated page H1")
 
     def test_every_internal_link_and_public_media_target_resolves(self):
-        sitemap = self.sitemap()
+        sitemap = set(self.sitemap())
+        towns = [x["slug"] for x in self.app.LOCATION_PAGES]
+        london = [x["slug"] for x in self.app.public_pages.SOUTH_WEST_LONDON_PAGES]
+        sitemap.update(ORIGIN + "/plumber-" + t for t in towns + london)
+        sitemap.update(ORIGIN + "/" + s + "-" + t
+                       for s in ("emergency-plumber", "toilet-repair", "leak-repair", "bathroom-plumbing")
+                       for t in towns if t != "farnborough")
+        self.assertEqual(len(sitemap), 81)
         seen = {}
         link_sources = {}
-        for url in sitemap:
+        for url in sorted(sitemap):
             path = url[len(ORIGIN):]
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200)
