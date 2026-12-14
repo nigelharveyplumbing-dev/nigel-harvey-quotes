@@ -39,7 +39,7 @@ class GrowthBatch8Tests(unittest.TestCase):
         for path in ['/', '/advice','/projects','/sitemap.xml','/plumber-guildford','/plumber-woking','/heating-repairs-surrey','/projects/ensuite-renovation-merrow-guildford']:
             r=self.client.get(path);self.assertEqual(r.status_code,200)
             self.assertNotIn(DRAFT,r.text)
-        self.assertEqual(self.client.get('/sitemap.xml').text.count('<loc>'),24)
+        self.assertEqual(self.client.get('/sitemap.xml').text.count('<loc>'),81)
         self.assertEqual(self.client.get('/advice/shower-replacement-waterproofing-rebuild').status_code,200)
 
     def test_private_owner_preview_has_safe_metadata_and_links(self):
