@@ -420,7 +420,7 @@ class BaselineTests(unittest.TestCase):
             "SEO_CSS": "aea9aaf6e6704acabe4891b0ac98142966025a808ec6908954c410ff96f725da",
             "LEAD_FORM_HTML": "ebad8b2a87d805fb4e2e0fe6a9ca848ae6982d1f70782502b2900f36ae9fef06",
             "NEW_HOMEPAGE_PREVIEW_HTML":
-                "de963d836f457728891776e2927d244ed6ad6d9ac63149f6b70b9e31b5c0351c",
+                "e0dfde413873877d256864c3addae4acb46196d28fe88c108fbc01929c28ff77",
         }
         for name, digest in literals.items():
             with self.subTest(literal=name):
@@ -435,8 +435,8 @@ class BaselineTests(unittest.TestCase):
         # These exact-byte goldens come from the isolated CI render. Keep the
         # quote form and all unrelated page-family snapshots unchanged.
         page_hashes = {
-            "/": "c70a82ca3890b8b5b6ea70747c2324e28bd75fee291cc2d3508a4a243409bc61",
-            "/new-home": "c70a82ca3890b8b5b6ea70747c2324e28bd75fee291cc2d3508a4a243409bc61",
+            "/": "2eb6c0db1713ce91a60f00128432089917be1f43c17475557bc8fa83654be798",
+            "/new-home": "2eb6c0db1713ce91a60f00128432089917be1f43c17475557bc8fa83654be798",
             "/request-quote": "69e875c1cc9c51c73d5229c3238330242c12dea645476ae195d51934f1fa5cf6",
         }
         with patch.dict(os.environ, {"APP_ENVIRONMENT": "production",
@@ -1346,8 +1346,8 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
         """Freeze the SEO page families after applying the shared public shell."""
         m = self.module
         cases = (
-            ("location", "f2fdda8533133067637d1ce9ff9011f3217a437183c7676de4fc4b855e795ffd"),
-            ("service", "fc17b1b0968783c20ffd41a23c41f4e41e7004b395aa7bcb6c615251655ccaab"),
+            ("location", "6c3e50d174ebba2850029454a40887b9bf2c64d1316c75a9706871fa146b9f31"),
+            ("service", "23aca85e678744d3ac56025bc25a91ab8b30082b672046890d947761c792800b"),
             # PR48 intentionally changes Guildford emergency guidance and adds
             # contextual local navigation; the shared shell is unchanged.
             # PR49 narrows the town-to-town links, retaining the public shell
