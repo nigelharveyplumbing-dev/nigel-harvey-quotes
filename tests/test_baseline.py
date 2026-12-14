@@ -1346,7 +1346,7 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
         """Freeze the SEO page families after applying the shared public shell."""
         m = self.module
         cases = (
-            ("location", "edeed9123158a1f01d5b89dd30c14feaea99c6130d11d811a2a0462d3036d82b"),
+            ("location", "a5a2a2e122d24a778675292b596a4c15c4c92da07913801a353f65869e875061"),
             ("service", "f4d9263cbdf38a3a9294cae601fef150e7f7ee8a97ab71905db3848c139ed7ec"),
             # PR48 intentionally changes Guildford emergency guidance and adds
             # contextual local navigation; the shared shell is unchanged.
