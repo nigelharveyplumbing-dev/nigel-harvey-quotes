@@ -35,8 +35,8 @@ class GrowthBatchTests(unittest.TestCase):
             page = self.client.get("/").text
         for text in ("Your Local Plumber in Guildford", "Meet Nigel",
                      "WhatsApp Nigel", "Call Nigel",
-                     "plumber-guildford", "plumber-epsom", "plumber-leatherhead",
-                     "plumber-farnborough", "4.9", "7 Google reviews",
+                     "plumber-merrow", "plumber-burpham", "emergency-plumber-guildford",
+                     "bathroom-plumbing-guildford", "4.9", "7 Google reviews",
                      "google-review-card"):
             self.assertIn(text, page)
         self.assertNotIn('href="/app"', page)
@@ -64,8 +64,8 @@ class GrowthBatchTests(unittest.TestCase):
 
     def test_service_and_location_hierarchy(self):
         c = self.client
-        for slug in ("emergency-plumber-surrey", "general-plumbing-surrey",
-                     "bathroom-plumbing-surrey", "heating-repairs-surrey"):
+        for slug in ("emergency-plumber-guildford", "general-plumbing-surrey",
+                     "bathroom-plumbing-guildford", "heating-repairs-surrey"):
             response = c.get("/" + slug)
             self.assertEqual(response.status_code, 200, slug)
             self.assertIn("/" + slug + '"', response.text)
@@ -80,9 +80,10 @@ class GrowthBatchTests(unittest.TestCase):
         self.assertEqual(c.get("/plumber-not-real").status_code, 404)
         self.assertEqual(c.get("/leak-repair-farnborough").status_code, 404)
         sitemap = c.get("/sitemap.xml").text
-        self.assertIn("/plumber-farnborough", sitemap)
+        self.assertNotIn("/plumber-farnborough", sitemap)
         self.assertNotIn("/leak-repair-farnborough", sitemap)
-        self.assertIn("/emergency-plumber-surrey", sitemap)
+        self.assertNotIn("/emergency-plumber-surrey", sitemap)
+        self.assertIn("/emergency-plumber-guildford", sitemap)
 
     def test_public_page_enquiry_context_and_no_broken_farnborough_links(self):
         for path in ("/plumber-epsom", "/plumber-leatherhead", "/plumber-farnborough",
