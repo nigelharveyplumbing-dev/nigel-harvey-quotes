@@ -62,7 +62,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
     def test_five_page_broad_plumbing_enquiry_routes(self):
         """Check balanced service links, quote paths and existing canonical URLs."""
         checks = {
-            "/": ["/general-plumbing-surrey", "/bathroom-plumbing-surrey",
+            "/": ["/general-plumbing-surrey", "/bathroom-plumbing-guildford",
                   "/heating-repairs-surrey", "/leak-repair-guildford", "/request-quote"],
             "/plumber-guildford": ["/general-plumbing-surrey", "/toilet-repair-guildford",
                                     "/bathroom-plumbing-guildford", "/request-quote"],
@@ -71,8 +71,8 @@ class FullSiteIntegrityTests(unittest.TestCase):
                                 "/projects/ensuite-renovation-merrow-guildford", "/request-quote"],
             "/plumber-woking": ["/general-plumbing-surrey", "/leak-repair-woking",
                                 "/bathroom-plumbing-woking", "/request-quote"],
-            "/general-plumbing-surrey": ["/plumber-guildford", "/plumber-woking",
-                                          "/bathroom-plumbing-surrey", "/heating-repairs-surrey",
+            "/general-plumbing-surrey": ["/plumber-guildford", "/plumber-merrow",
+                                          "/bathroom-plumbing-guildford", "/heating-repairs-surrey",
                                           "/request-quote"],
         }
         for path, destinations in checks.items():
@@ -96,7 +96,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
         home = BeautifulSoup(self.client.get("/").text, "html.parser")
         self.assertIn("general plumbing", home.get_text(" ", strip=True).lower())
         self.assertIn("bathroom fitting", home.get_text(" ", strip=True).lower())
-        self.assertIn("/bathroom-plumbing-surrey",
+        self.assertIn("/bathroom-plumbing-guildford",
                       {a.get("href") for a in home.select("a[href]")})
         for path, title_part, related_area in (
             ("/bathroom-plumbing-woking", "Bathroom Fitting", "/plumber-woking"),
@@ -117,7 +117,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
                                  "/request-quote"} <= links)
                 self.assertNotIn("Gas Safe registered", response.text)
         for path in ("/plumber-guildford", "/plumber-woking", "/general-plumbing-surrey",
-                     "/bathroom-plumbing-surrey"):
+                     "/bathroom-plumbing-guildford"):
             with self.subTest(page=path):
                 page = BeautifulSoup(self.client.get(path).text, "html.parser")
                 self.assertIn("plumb", page.get_text(" ", strip=True).lower())
