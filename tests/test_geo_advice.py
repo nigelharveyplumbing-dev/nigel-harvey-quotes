@@ -129,6 +129,9 @@ class AdviceTests(unittest.TestCase):
             if path == 'templates/public_header.html':
                 from branding_snapshot import restore_brand
                 current = restore_brand(current.decode()).encode()
+                approved = b'Local plumbing in Guildford, Burpham and Merrow'
+                self.assertEqual(current.count(approved), 1)
+                current = current.replace(approved, 'Guildford based · Plumbing across Surrey and nearby areas'.encode(), 1)
             # Reverse only the verified company disclosure for the historical
             # byte lock. Full-site checks require it on every public page.
             if path == 'templates/public_footer.html':
