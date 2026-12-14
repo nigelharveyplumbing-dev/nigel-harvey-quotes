@@ -129,7 +129,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertIn("xml", r.headers.get("content-type", ""))
         urls = [e.text for e in ET.fromstring(r.text).iter(XMLNS + "loc")]
-        self.assertEqual(len(urls), 24)
+        self.assertEqual(len(urls), 81)
         self.assertEqual(len(urls), len(set(urls)), "Sitemap contains duplicates")
         self.assertTrue(all(u and u.startswith(ORIGIN + "/") for u in urls))
         return urls
@@ -183,13 +183,6 @@ class FullSiteIntegrityTests(unittest.TestCase):
 
     def test_every_internal_link_and_public_media_target_resolves(self):
         sitemap = set(self.sitemap())
-        towns = [x["slug"] for x in self.app.LOCATION_PAGES]
-        london = [x["slug"] for x in self.app.public_pages.SOUTH_WEST_LONDON_PAGES]
-        sitemap.update(ORIGIN + "/plumber-" + t for t in towns + london)
-        sitemap.update(ORIGIN + "/" + s + "-" + t
-                       for s in ("emergency-plumber", "toilet-repair", "leak-repair", "bathroom-plumbing")
-                       for t in towns if t != "farnborough")
-        self.assertEqual(len(sitemap), 81)
         seen = {}
         link_sources = {}
         for url in sorted(sitemap):
