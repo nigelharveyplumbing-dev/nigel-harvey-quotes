@@ -1231,15 +1231,15 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
             m.MaterialItem(name="ptfe tape", quantity=2, manual_price=8),
             m.MaterialItem(name="valve", quantity=1, manual_price=20)])
         result = m.calculate_quote(data)
-        self.assertEqual(result["internal_raw_materials"], 78)
-        self.assertEqual(result["materials_base"], 78)
+        self.assertEqual(result["internal_raw_materials"], 21)
+        self.assertEqual(result["materials_base"], 21)
         self.assertEqual(result["materials_procurement_amount"], 5.25)
         self.assertEqual(result["materials"], 26.25)
         self.assertEqual(result["total_price"], 126.25)
         self.assertEqual(result["material_lines"][0]["full_unit_price"], 8)
         self.assertEqual(result["material_lines"][0]["unit_price_used"], 0.5)
         no_handling = m.calculate_quote(data.model_copy(update={"include_materials_handling": False}))
-        self.assertEqual(no_handling["materials"], 78)
+        self.assertEqual(no_handling["materials"], 21)
         self.assertEqual(no_handling["total_price"], 121)
 
     def test_quote_calculation_golden_cases_without_live_pricing(self):
