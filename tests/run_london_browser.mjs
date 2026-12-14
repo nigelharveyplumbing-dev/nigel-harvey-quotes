@@ -24,7 +24,7 @@ try {
   await page.setViewportSize({width,height});
   await page.goto(origin);for(const slug of ['richmond','kingston','wimbledon','putney','merton','morden'])assert.equal(await page.locator(`#areas a[href="/plumber-${slug}"]`).count(),0);
   for(const slug of ['richmond','kingston','wimbledon','putney','merton','morden']){
-   const response=await page.goto(origin+'/plumber-'+slug);assert.equal(response.status(),200);assert.equal(response.headers()["x-robots-tag"],"noindex, follow");await page.waitForLoadState('networkidle');
+   const response=await page.goto(origin+'/plumber-'+slug);assert.equal(response.status(),200);assert(!/noindex/i.test(response.headers()["x-robots-tag"]||""));await page.waitForLoadState('networkidle');
    assert.equal(await page.locator('main h1').count(),1);
    assert((await page.evaluate(()=>document.documentElement.scrollWidth))<=width,`${slug} overflow at ${width}`);
    const text=await page.locator('main').innerText();assert.match(text,/based in Guildford/);assert.match(text,/subject to availability/);
@@ -32,5 +32,5 @@ try {
    await page.locator('main a[href^="/request-quote"]').first().click();await page.waitForURL('**/request-quote**');assert(await page.locator('#lead_postcode').isVisible());layouts++;
   }
  }
- assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(`South West London browser PASS: ${layouts} layouts; six paused pages excluded from homepage; enquiry attribution; zero submissions, errors or external requests.`);
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(`South West London browser PASS: ${layouts} layouts; six indexable pages excluded from homepage promotion; enquiry attribution; zero submissions, errors or external requests.`);
 }finally{clearTimeout(deadline);if(browser)await browser.close();server.kill('SIGTERM');await new Promise(r=>server.exitCode!==null?r():server.once('exit',r));}
