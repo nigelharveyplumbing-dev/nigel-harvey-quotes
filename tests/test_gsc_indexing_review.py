@@ -21,8 +21,7 @@ class FocusedIndexingReview(unittest.TestCase):
     def page(self, path):
         response = self.client.get(path)
         self.assertEqual(response.status_code, 200, path)
-        paused = path.rsplit("-", 1)[-1] in {"leatherhead", "godalming", "fairlands", "woking", "farnham"}
-        self.assertEqual("noindex" in response.headers.get("x-robots-tag", "").lower(), paused)
+        self.assertNotIn("noindex", response.headers.get("x-robots-tag", "").lower())
         return BeautifulSoup(response.text, "html.parser")
 
     def test_confirmed_pages_have_self_canonical_and_distinct_helpful_copy(self):
@@ -146,9 +145,9 @@ class FocusedIndexingReview(unittest.TestCase):
         xml = self.client.get("/sitemap.xml").text
         # Disposable browser fixtures intentionally make 4 published advice/project
         # records into private drafts; this leaves 78 instead of the live 82.
-        self.assertEqual(xml.count("<loc>"), 19)
+        self.assertEqual(xml.count("<loc>"), 76)
         for slug in ("/leak-repair-leatherhead","/toilet-repair-godalming","/toilet-repair-fairlands"):
-            self.assertNotIn("https://www.nigelharveyplumbing.co.uk"+slug+"</loc>",xml)
+            self.assertIn("https://www.nigelharveyplumbing.co.uk"+slug+"</loc>",xml)
         self.assertNotIn("/app</loc>",xml)
         self.assertNotIn("/api/",xml)
         self.assertIn("Disallow: /app",self.client.get("/robots.txt").text)
