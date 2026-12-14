@@ -59,7 +59,7 @@ class GrowthBatchTests(unittest.TestCase):
                          "https://wa.me/447466428181?text=Hi%20Nigel%2C%20plumbing%20job")
         self.assertEqual(website_contact.whatsapp_url("+44 7466 428181", "Photo?"),
                          "https://wa.me/447466428181?text=Photo%3F")
-        self.assertEqual(website_contact.whatsapp_url("0044 7595 725547", "Hello"),
+        self.assertEqual(website_contact.whatsapp_url("0044 7466 428181", "Hello"),
                          "https://wa.me/447466428181?text=Hello")
 
     def test_service_and_location_hierarchy(self):
