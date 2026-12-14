@@ -54,8 +54,7 @@ class LocalServiceAreaNavigationTests(unittest.TestCase):
                     self.assertGreaterEqual(len(links), 1)
                     self.assertLessEqual(len(links), 3)
                     self.assertTrue(all(x.rsplit("-", 1)[1] in {"guildford", "burpham", "merrow"} for x in links))
-                    self.assertEqual("noindex" in response.headers.get("x-robots-tag", "").lower(),
-                                     town not in {"guildford", "burpham", "merrow"})
+                    self.assertNotIn("noindex", response.headers.get("x-robots-tag", "").lower())
                     self.assertEqual(len(links), len(set(links)))
                     self.assertTrue(set(links) <= known_paths)
                     self.assertNotIn(path, links)
