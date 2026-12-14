@@ -25,8 +25,8 @@ function setup(choice = null, send = false) {
     lead_preferred_contact: ''
   };
   const links = {
-    phone: { href: 'tel:07595725547' },
-    whatsapp: { href: 'https://wa.me/447595725547?text=test' },
+    phone: { href: 'tel:07466428181' },
+    whatsapp: { href: 'https://wa.me/447466428181?text=test' },
     quote: { href: '/request-quote' }
   };
   const injected = [];
