@@ -41,9 +41,9 @@ class GrowthBatch3EntityTests(unittest.TestCase):
 
                 urgent = client.get("/emergency-plumber-surrey")
                 self.assertEqual(urgent.status_code, 200)
-                self.assertIn("Emergency Plumbing Callouts in Surrey", urgent.text)
-                self.assertIn("including overnight", urgent.text)
-                self.assertIn("response and timing depend on availability", urgent.text)
+                self.assertIn("Emergency Plumber in Guildford", urgent.text)
+                self.assertIn("Overnight attendance is not guaranteed", urgent.text)
+                self.assertIn("Response and timing depend on availability", urgent.text)
 
 
 if __name__ == "__main__":
