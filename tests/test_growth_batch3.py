@@ -25,7 +25,7 @@ class GrowthBatch3EntityTests(unittest.TestCase):
                         self.assertEqual(business["url"], base)
                         self.assertEqual(business["name"], "Nigel Harvey Plumbing")
                         self.assertEqual(business["legalName"], "Nigel Harvey Ltd")
-                        self.assertEqual(business["telephone"], "+447595725547")
+                        self.assertEqual(business["telephone"], "+447466428181")
                         self.assertNotIn("openingHoursSpecification", business)
                         self.assertIn("Guildford", business["areaServed"])
                         self.assertNotIn("address", business)
