@@ -658,7 +658,7 @@ assert.equal(normalisePhone('07595 725547'), '447595725547');
 assert.equal(normalisePhone('+44 (7595) 725547'), '447595725547');
 assert.equal(normalisePhone('not supplied'), '');
 assert.equal(buildQuoteWhatsappMessage({{customer_name:'Pat', total_price:125.5}}),
-  'Hi Pat,\\n\\nPlease find your quote below.\\n\\nQuote total: £125.50\\n\\nView/download your quote PDF:\\nhttps://example.test/api/quotes/12/pdf\\n\\nIf you have any questions, just let me know.\\n\\nNigel Harvey Ltd\\n07595 725547');
+  'Hi Pat,\\n\\nPlease find your quote below.\\n\\nQuote total: £125.50\\n\\nView/download your quote PDF:\\nhttps://example.test/api/quotes/12/pdf\\n\\nIf you have any questions, just let me know.\\n\\nNigel Harvey Ltd\\n07466 428181');
 const item = {{id:47, invoice_number:'INV-TEST-47', balance_due:125.5}};
 const invoice = {{customer_name:'Pat', customer_phone:'07595 725547'}};
 const quoteResult = {{customer_phone:''}};
