@@ -44,7 +44,8 @@ try{
  assert.equal(sitemap.status,200);
  assert.match(sitemap.headers.get('x-robots-tag'),/noindex/);
  const urls=[...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,83);assert.equal(new Set(urls).size,83);
+ assert.equal(urls.length,24);assert.equal(new Set(urls).size,24);
+ assert(!urls.some(u=>['/plumber-woking','/plumber-godalming','/bathroom-plumbing-surrey','/emergency-plumber-surrey'].includes(new URL(u).pathname)));
  assert(urls.every(u=>new URL(u).origin===origin),'Staging sitemap origin');
  const paths=urls.map(u=>new URL(u).pathname);
  browser=await playwright.chromium.launch({headless:true,...(process.env.STAGE6_CHROMIUM_EXECUTABLE?{executablePath:process.env.STAGE6_CHROMIUM_EXECUTABLE}:{})});
