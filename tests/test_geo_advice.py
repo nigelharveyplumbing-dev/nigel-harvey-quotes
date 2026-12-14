@@ -153,5 +153,10 @@ class AdviceTests(unittest.TestCase):
                 before,after=nav_replacements[path]
                 self.assertEqual(current.count(before),1,path)
                 current=current.replace(before,after,1)
+            if path == 'templates/public_footer.html':
+                for area in ('burpham', 'merrow'):
+                    link = f'<br><a href="/plumber-{area}">Plumber in {area.title()}</a>'.encode()
+                    self.assertIn(link, current)
+                    current = current.replace(link, b'', 1)
             self.assertEqual(current,baseline,path)
 
