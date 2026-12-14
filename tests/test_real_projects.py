@@ -283,9 +283,12 @@ class RealProjectTests(unittest.TestCase):
             return {urlsplit(node.text).path for node in xml.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
 
         london = {"/plumber-" + item["slug"] for item in self.module.public_pages.SOUTH_WEST_LONDON_PAGES}
-        self.assertEqual(paths(), baseline | london)
+        active = {"/", "/request-quote", "/general-plumbing-surrey", "/heating-repairs-surrey"} | {
+            f"/{service}-{area}" for service in ("plumber", "emergency-plumber", "bathroom-plumbing", "leak-repair", "toilet-repair")
+            for area in ("guildford", "burpham", "merrow")}
+        self.assertEqual(paths(), active)
         with patch.object(self.projects, "PROJECTS", (self.published(),)):
-            self.assertEqual(paths(), baseline | london | {"/projects", self.project.path})
+            self.assertEqual(paths(), active | {"/projects", self.project.path})
         self.assertEqual(len(evidence["removed_since_growth_5"]), 13)
         for path in evidence["removed_since_growth_5"]:
             response = self.client.get(path, follow_redirects=False)
