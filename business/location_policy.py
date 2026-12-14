@@ -13,4 +13,4 @@ def service_active(area: str) -> bool:
     return area.lower() in ACTIVE_SERVICE_AREAS
 
 def indexing_headers(active: bool) -> dict:
-    return {} if active else {"X-Robots-Tag": "noindex, follow"}
+    return {}  # Navigation priority does not determine indexability.
