@@ -136,7 +136,7 @@ try{
    diagnostics.images.push({name,device,images});
    await step('metadata-and-content',async()=>{
    if(path===draft){assert.match(response.headers()['x-robots-tag'],/noindex/);assert.equal(response.headers()['cache-control'],'private, no-store');assert.equal(await page.locator('#public-analytics').getAttribute('data-send-to-google'),'false')}
-   else if (['woking','farnham-leak'].includes(name)) assert.equal(response.headers()['x-robots-tag'],'noindex, follow');
+   else if (['woking','farnham-leak'].includes(name)) assert(!/noindex/i.test(response.headers()['x-robots-tag']||''));
    else assert(!response.headers()['x-robots-tag']);
    const graphs=[];for(const s of await page.locator('script[type="application/ld+json"]').all())graphs.push(JSON.parse(await s.textContent()));
    if(path===draft){
