@@ -29,6 +29,24 @@ class FullSiteIntegrityTests(unittest.TestCase):
         cls.client.__enter__()
         cls.addClassCleanup(cls.client.__exit__, None, None, None)
 
+    def test_shared_hero_contact_buttons(self):
+        for url in self.sitemap():
+            path = url[len(ORIGIN):]
+            page = BeautifulSoup(self.client.get(path).text, "html.parser")
+            hero = page.select_one(".hero-copy, .hero-card")
+            if hero is None:
+                continue
+            actions = hero.select_one(".actions, .nav-actions")
+            if actions is None:
+                continue
+            with self.subTest(path=path):
+                links = actions.select("a")
+                self.assertEqual([a.get_text(strip=True) for a in links],
+                                 ["Get a Quote", "WhatsApp Nigel", "Call Nigel"])
+                self.assertEqual(links[0]["href"], "/request-quote")
+                self.assertTrue(links[1]["href"].startswith("https://wa.me/447466428181?"))
+                self.assertEqual(links[2]["href"], "tel:07466428181")
+
     def test_homepage_meet_nigel_portrait_asset(self):
         """Approved owner portrait is rendered only in the Meet Nigel section."""
         page = BeautifulSoup(self.client.get("/").text, "html.parser")
