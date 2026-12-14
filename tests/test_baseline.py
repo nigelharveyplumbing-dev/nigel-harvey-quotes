@@ -420,7 +420,7 @@ class BaselineTests(unittest.TestCase):
             "SEO_CSS": "aea9aaf6e6704acabe4891b0ac98142966025a808ec6908954c410ff96f725da",
             "LEAD_FORM_HTML": "ebad8b2a87d805fb4e2e0fe6a9ca848ae6982d1f70782502b2900f36ae9fef06",
             "NEW_HOMEPAGE_PREVIEW_HTML":
-                "e0dfde413873877d256864c3addae4acb46196d28fe88c108fbc01929c28ff77",
+                "12ac8194c43eb46cb0b16b30f416286952d75880f6afe5e5b09a339e83d48fdc",
         }
         for name, digest in literals.items():
             with self.subTest(literal=name):
@@ -435,8 +435,8 @@ class BaselineTests(unittest.TestCase):
         # These exact-byte goldens come from the isolated CI render. Keep the
         # quote form and all unrelated page-family snapshots unchanged.
         page_hashes = {
-            "/": "2eb6c0db1713ce91a60f00128432089917be1f43c17475557bc8fa83654be798",
-            "/new-home": "2eb6c0db1713ce91a60f00128432089917be1f43c17475557bc8fa83654be798",
+            "/": "8197a0a30fa6a998c54ea64bdb12f899ffbd23a882c17adada4bda646d64ece4",
+            "/new-home": "8197a0a30fa6a998c54ea64bdb12f899ffbd23a882c17adada4bda646d64ece4",
             "/request-quote": "69e875c1cc9c51c73d5229c3238330242c12dea645476ae195d51934f1fa5cf6",
         }
         with patch.dict(os.environ, {"APP_ENVIRONMENT": "production",
