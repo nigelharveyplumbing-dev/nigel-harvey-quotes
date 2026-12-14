@@ -33,10 +33,10 @@ class GrowthBatchTests(unittest.TestCase):
                   '<article class="google-review-card">Synthetic</article></div>')
         with patch.object(m, "_google_reviews_html", return_value=review):
             page = self.client.get("/").text
-        for text in ("Surrey &amp; South West London", "Meet Nigel",
+        for text in ("Your Local Plumber in Guildford", "Meet Nigel",
                      "WhatsApp Nigel", "Call Nigel",
-                     "plumber-guildford", "plumber-epsom", "plumber-leatherhead",
-                     "plumber-farnborough", "4.9", "7 Google reviews",
+                     "plumber-merrow", "plumber-burpham", "emergency-plumber-guildford",
+                     "bathroom-plumbing-guildford", "4.9", "7 Google reviews",
                      "google-review-card"):
             self.assertIn(text, page)
         self.assertNotIn('href="/app"', page)
@@ -46,7 +46,7 @@ class GrowthBatchTests(unittest.TestCase):
         self.assertNotIn("Illustrative stock photography; this is not a completed", page)
         self.assertIn("landing_page", page)
         self.assertIn("utm_campaign", page)
-        self.assertIn("https://wa.me/447595725547?text=Hi%20Nigel", page)
+        self.assertIn("https://wa.me/447466428181?text=Hi%20Nigel", page)
         self.assertIn('<a href="#reviews"', page)
         with patch.object(m, "_google_reviews_html", return_value='<h2>Customer reviews</h2>'):
             fallback = self.client.get("/").text
@@ -55,17 +55,17 @@ class GrowthBatchTests(unittest.TestCase):
 
     def test_website_contact_links(self):
         from business import website_contact
-        self.assertEqual(website_contact.whatsapp_url("07595 725547", "Hi Nigel, plumbing job"),
-                         "https://wa.me/447595725547?text=Hi%20Nigel%2C%20plumbing%20job")
-        self.assertEqual(website_contact.whatsapp_url("+44 7595 725547", "Photo?"),
-                         "https://wa.me/447595725547?text=Photo%3F")
-        self.assertEqual(website_contact.whatsapp_url("0044 7595 725547", "Hello"),
-                         "https://wa.me/447595725547?text=Hello")
+        self.assertEqual(website_contact.whatsapp_url("07466 428181", "Hi Nigel, plumbing job"),
+                         "https://wa.me/447466428181?text=Hi%20Nigel%2C%20plumbing%20job")
+        self.assertEqual(website_contact.whatsapp_url("+44 7466 428181", "Photo?"),
+                         "https://wa.me/447466428181?text=Photo%3F")
+        self.assertEqual(website_contact.whatsapp_url("0044 7466 428181", "Hello"),
+                         "https://wa.me/447466428181?text=Hello")
 
     def test_service_and_location_hierarchy(self):
         c = self.client
-        for slug in ("emergency-plumber-surrey", "general-plumbing-surrey",
-                     "bathroom-plumbing-surrey", "heating-repairs-surrey"):
+        for slug in ("emergency-plumber-guildford", "general-plumbing-surrey",
+                     "bathroom-plumbing-guildford", "heating-repairs-surrey"):
             response = c.get("/" + slug)
             self.assertEqual(response.status_code, 200, slug)
             self.assertIn("/" + slug + '"', response.text)
@@ -82,7 +82,8 @@ class GrowthBatchTests(unittest.TestCase):
         sitemap = c.get("/sitemap.xml").text
         self.assertIn("/plumber-farnborough", sitemap)
         self.assertNotIn("/leak-repair-farnborough", sitemap)
-        self.assertIn("/emergency-plumber-surrey", sitemap)
+        self.assertNotIn("/emergency-plumber-surrey", sitemap)
+        self.assertIn("/emergency-plumber-guildford", sitemap)
 
     def test_public_page_enquiry_context_and_no_broken_farnborough_links(self):
         for path in ("/plumber-epsom", "/plumber-leatherhead", "/plumber-farnborough",
@@ -104,7 +105,7 @@ class GrowthBatchTests(unittest.TestCase):
         with patch.object(m, "_google_reviews_html", return_value='<h2>Customer reviews</h2>'):
             sitemap = ElementTree.fromstring(c.get("/sitemap.xml").text)
             paths = [urlsplit(loc.text).path for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-            self.assertEqual(len(paths), 78)
+            self.assertEqual(len(paths), 76)
             for path in paths:
                 with self.subTest(path=path):
                     response = c.get(path)

@@ -44,9 +44,18 @@ try{
  assert.equal(sitemap.status,200);
  assert.match(sitemap.headers.get('x-robots-tag'),/noindex/);
  const urls=[...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
- assert.equal(urls.length,83);assert.equal(new Set(urls).size,83);
+ assert.equal(urls.length,81);assert.equal(new Set(urls).size,81);
+ assert(!urls.some(u=>['/bathroom-plumbing-surrey','/emergency-plumber-surrey'].includes(new URL(u).pathname)));
  assert(urls.every(u=>new URL(u).origin===origin),'Staging sitemap origin');
- const paths=urls.map(u=>new URL(u).pathname);
+ const towns=['guildford','woking','farnham','godalming','camberley','aldershot','leatherhead','epsom','farnborough','fairlands','worplesdon','merrow','burpham','shalford'];
+ const london=['richmond','kingston','wimbledon','putney','merton','morden'];
+ const services=['emergency-plumber','toilet-repair','leak-repair','bathroom-plumbing'];
+ const paths=[...new Set([...urls.map(u=>new URL(u).pathname),...towns.concat(london).map(t=>'/plumber-'+t),...services.flatMap(s=>towns.filter(t=>t!=='farnborough').map(t=>'/'+s+'-'+t))])];
+ assert.equal(paths.length,81,'All retained original public routes, excluding two redirects');
+ for(const [from,to] of [['/emergency-plumber-surrey','/emergency-plumber-guildford'],['/bathroom-plumbing-surrey','/bathroom-plumbing-guildford']]){
+  const r=await fetch(origin+from,{headers:{Authorization:auth},redirect:'manual'});
+  assert.equal(r.status,301);assert.equal(new URL(r.headers.get('location'),origin).pathname,to);
+ }
  browser=await playwright.chromium.launch({headless:true,...(process.env.STAGE6_CHROMIUM_EXECUTABLE?{executablePath:process.env.STAGE6_CHROMIUM_EXECUTABLE}:{})});
  for(const [device,width,height] of [['mobile-320',320,800],['mobile-375',375,900],['tablet',768,1024],['desktop',1440,1000]]){
   const context=await browser.newContext({viewport:{width,height},httpCredentials:credentials});
@@ -88,6 +97,8 @@ try{
     analyticsSend:document.querySelector('#public-analytics')?.dataset.sendToGoogle,
     quoteLinks:document.querySelectorAll('a[href^="/request-quote"]').length,
     phoneLinks:document.querySelectorAll('a[href^="tel:"]').length,
+    wrongPhones:[...document.querySelectorAll('a[href^="tel:"],a[href*="wa.me/"]')].map(a=>a.getAttribute('href')).filter(h=>!(/07466428181|447466428181/.test(h))),
+    oldPhone:/07595\s?725547|447595725547/.test(document.body.innerText),
     clippedHeadings:[...document.querySelectorAll('h1,h2,h3')].filter(x=>{
      const r=x.getBoundingClientRect();return r.width>0&&(r.left< -1||r.right>innerWidth+1);
     }).map(x=>x.textContent),
@@ -103,6 +114,7 @@ try{
    if(row.h1!==1||!row.title||!row.description)problems.push('metadata/heading');
    if(row.logos!==1||row.brokenImages.length)problems.push('logo/images');
    if(row.analyticsSend!=='false')problems.push('staging analytics');
+   if(row.wrongPhones.length||row.oldPhone)problems.push('old or incorrect contact number');
    if(!row.quoteLinks||!row.phoneLinks)problems.push('contact routes');
    if(problems.length)diagnostics.failures.push({device,path,problems});
    await page.screenshot({path:join(evidence,`${device}-${path==='/'?'home':path.slice(1).replaceAll('/','_')}.png`),fullPage:true});

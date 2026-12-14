@@ -312,7 +312,7 @@ class BaselineTests(unittest.TestCase):
         # Includes reviewed diary, document-link, notification and invoice-watermark changes;
         # the secure browser matrix checks notice visibility and paid/unpaid rendering.
         self.assertEqual(hashlib.sha256(masked.encode()).hexdigest(),
-                         "d70084d9dff39007182e465daf75b4a0673fddcf6dfd708bab50f3aa6ef6d7d0")
+                         "c2bc78069a21801540581a6282229b51bad555fdf163e82481d25aefb1e6bd69")
         self.assertEqual(m.HTML.count("<style>"), 1)
         self.assertEqual(m.HTML.count("<script>"), 1)
         self.assertEqual(set(re.findall(r"__[A-Z][A-Z_]+__", m.HTML)), {
@@ -420,7 +420,7 @@ class BaselineTests(unittest.TestCase):
             "SEO_CSS": "aea9aaf6e6704acabe4891b0ac98142966025a808ec6908954c410ff96f725da",
             "LEAD_FORM_HTML": "ebad8b2a87d805fb4e2e0fe6a9ca848ae6982d1f70782502b2900f36ae9fef06",
             "NEW_HOMEPAGE_PREVIEW_HTML":
-                "520fbb9fa0c7d53cb10c88a10ad96625d8e05efdf88f0d1d5a2840f68fe3231c",
+                "12ac8194c43eb46cb0b16b30f416286952d75880f6afe5e5b09a339e83d48fdc",
         }
         for name, digest in literals.items():
             with self.subTest(literal=name):
@@ -435,9 +435,9 @@ class BaselineTests(unittest.TestCase):
         # These exact-byte goldens come from the isolated CI render. Keep the
         # quote form and all unrelated page-family snapshots unchanged.
         page_hashes = {
-            "/": "6efeb7cda96844f0ffe814a7972f1fe2444f2434603b590c4c57e3259ec778f0",
-            "/new-home": "6efeb7cda96844f0ffe814a7972f1fe2444f2434603b590c4c57e3259ec778f0",
-            "/request-quote": "e895a765504abaf0dc188b4d31fe2175580757cc6ed6632dce3f5da75d755ee0",
+            "/": "8197a0a30fa6a998c54ea64bdb12f899ffbd23a882c17adada4bda646d64ece4",
+            "/new-home": "8197a0a30fa6a998c54ea64bdb12f899ffbd23a882c17adada4bda646d64ece4",
+            "/request-quote": "69e875c1cc9c51c73d5229c3238330242c12dea645476ae195d51934f1fa5cf6",
         }
         with patch.dict(os.environ, {"APP_ENVIRONMENT": "production",
                                      "PUBLIC_BASE_URL": "https://stage6.invalid",
@@ -658,7 +658,7 @@ assert.equal(normalisePhone('07595 725547'), '447595725547');
 assert.equal(normalisePhone('+44 (7595) 725547'), '447595725547');
 assert.equal(normalisePhone('not supplied'), '');
 assert.equal(buildQuoteWhatsappMessage({{customer_name:'Pat', total_price:125.5}}),
-  'Hi Pat,\\n\\nPlease find your quote below.\\n\\nQuote total: £125.50\\n\\nView/download your quote PDF:\\nhttps://example.test/api/quotes/12/pdf\\n\\nIf you have any questions, just let me know.\\n\\nNigel Harvey Ltd\\n07595 725547');
+  'Hi Pat,\\n\\nPlease find your quote below.\\n\\nQuote total: £125.50\\n\\nView/download your quote PDF:\\nhttps://example.test/api/quotes/12/pdf\\n\\nIf you have any questions, just let me know.\\n\\nNigel Harvey Ltd\\n07466 428181');
 const item = {{id:47, invoice_number:'INV-TEST-47', balance_due:125.5}};
 const invoice = {{customer_name:'Pat', customer_phone:'07595 725547'}};
 const quoteResult = {{customer_phone:''}};
@@ -686,7 +686,7 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
                 self.assertEqual(response.status_code, 200, path)
                 self.assertIn("text/html", response.headers["content-type"])
             home = client.get("/").text
-            self.assertIn("Surrey &amp; South West London", home)
+            self.assertIn("Your Local Plumber in Guildford", home)
             self.assertIn('rel="canonical"', home)
             # Established Surrey service URLs resolve despite route precedence.
             self.assertEqual(client.get("/emergency-plumber-surrey").status_code, 200)
@@ -1346,13 +1346,13 @@ assert.equal(document.getElementById('invoiceWhatsappBtn').href,
         """Freeze the SEO page families after applying the shared public shell."""
         m = self.module
         cases = (
-            ("location", "1a8a819fb51514c5f665725b9f6356f8e6034b815d4a704d340835d393c7b957"),
-            ("service", "20dca2c3402e0c724257a200d9bc694a3745e1988101404739ff4a61f19fdb7f"),
+            ("location", "6c3e50d174ebba2850029454a40887b9bf2c64d1316c75a9706871fa146b9f31"),
+            ("service", "23aca85e678744d3ac56025bc25a91ab8b30082b672046890d947761c792800b"),
             # PR48 intentionally changes Guildford emergency guidance and adds
             # contextual local navigation; the shared shell is unchanged.
             # PR49 narrows the town-to-town links, retaining the public shell
             # and all canonicals, metadata, contact actions and service copy.
-            ("local", "418bf10a98a55274312ed83382ee84b63cb09f169847191bee6c58d92220c357"),
+            ("local", "5dcc7df6c71ec2bfed5b61b69620089c6da5d5e3f0d3b1791cccb1fd117363ad"),
         )
         with patch.dict(os.environ, {"APP_ENVIRONMENT": "production",
                                      "PUBLIC_BASE_URL": "https://stage7.invalid",

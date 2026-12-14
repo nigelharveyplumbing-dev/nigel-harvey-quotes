@@ -62,7 +62,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
     def test_five_page_broad_plumbing_enquiry_routes(self):
         """Check balanced service links, quote paths and existing canonical URLs."""
         checks = {
-            "/": ["/general-plumbing-surrey", "/bathroom-plumbing-surrey",
+            "/": ["/general-plumbing-surrey", "/bathroom-plumbing-guildford",
                   "/heating-repairs-surrey", "/leak-repair-guildford", "/request-quote"],
             "/plumber-guildford": ["/general-plumbing-surrey", "/toilet-repair-guildford",
                                     "/bathroom-plumbing-guildford", "/request-quote"],
@@ -71,8 +71,8 @@ class FullSiteIntegrityTests(unittest.TestCase):
                                 "/projects/ensuite-renovation-merrow-guildford", "/request-quote"],
             "/plumber-woking": ["/general-plumbing-surrey", "/leak-repair-woking",
                                 "/bathroom-plumbing-woking", "/request-quote"],
-            "/general-plumbing-surrey": ["/plumber-guildford", "/plumber-woking",
-                                          "/bathroom-plumbing-surrey", "/heating-repairs-surrey",
+            "/general-plumbing-surrey": ["/plumber-guildford", "/plumber-merrow",
+                                          "/bathroom-plumbing-guildford", "/heating-repairs-surrey",
                                           "/request-quote"],
         }
         for path, destinations in checks.items():
@@ -96,7 +96,7 @@ class FullSiteIntegrityTests(unittest.TestCase):
         home = BeautifulSoup(self.client.get("/").text, "html.parser")
         self.assertIn("general plumbing", home.get_text(" ", strip=True).lower())
         self.assertIn("bathroom fitting", home.get_text(" ", strip=True).lower())
-        self.assertIn("/bathroom-plumbing-surrey",
+        self.assertIn("/bathroom-plumbing-guildford",
                       {a.get("href") for a in home.select("a[href]")})
         for path, title_part, related_area in (
             ("/bathroom-plumbing-woking", "Bathroom Fitting", "/plumber-woking"),
@@ -113,11 +113,11 @@ class FullSiteIntegrityTests(unittest.TestCase):
                 self.assertEqual(page.select_one('link[rel="canonical"]')["href"],
                                  ORIGIN + path)
                 links = {link.get("href") for link in page.select("a[href]")}
-                self.assertTrue({related_area, "/bathroom-plumbing-surrey",
+                self.assertTrue({related_area, "/bathroom-plumbing-guildford",
                                  "/request-quote"} <= links)
                 self.assertNotIn("Gas Safe registered", response.text)
         for path in ("/plumber-guildford", "/plumber-woking", "/general-plumbing-surrey",
-                     "/bathroom-plumbing-surrey"):
+                     "/bathroom-plumbing-guildford"):
             with self.subTest(page=path):
                 page = BeautifulSoup(self.client.get(path).text, "html.parser")
                 self.assertIn("plumb", page.get_text(" ", strip=True).lower())
@@ -129,12 +129,12 @@ class FullSiteIntegrityTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertIn("xml", r.headers.get("content-type", ""))
         urls = [e.text for e in ET.fromstring(r.text).iter(XMLNS + "loc")]
-        self.assertEqual(len(urls), 83)
+        self.assertEqual(len(urls), 81)
         self.assertEqual(len(urls), len(set(urls)), "Sitemap contains duplicates")
         self.assertTrue(all(u and u.startswith(ORIGIN + "/") for u in urls))
         return urls
 
-    def test_all_82_live_public_routes_are_indexable_and_self_canonical(self):
+    def test_all_active_public_routes_are_indexable_and_self_canonical(self):
         titles, descriptions, h1s = [], [], []
         for url in self.sitemap():
             path = url[len(ORIGIN):]
@@ -182,10 +182,10 @@ class FullSiteIntegrityTests(unittest.TestCase):
         self.assertEqual(len(h1s), len(set(h1s)), "Duplicated page H1")
 
     def test_every_internal_link_and_public_media_target_resolves(self):
-        sitemap = self.sitemap()
+        sitemap = set(self.sitemap())
         seen = {}
         link_sources = {}
-        for url in sitemap:
+        for url in sorted(sitemap):
             path = url[len(ORIGIN):]
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200)

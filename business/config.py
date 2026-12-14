@@ -13,7 +13,7 @@ UK_TZ = ZoneInfo("Europe/London")
 
 COMPANY_NAME = "Nigel Harvey Ltd"
 COMPANY_ADDRESS = "125 Bushy Hill Drive, Guildford, GU1 2UG"
-COMPANY_PHONE = "07595 725547"
+COMPANY_PHONE = "07466 428181"
 COMPANY_PHONE_TEL = re.sub(r"\D", "", COMPANY_PHONE)
 COMPANY_EMAIL = "Nigelharveyplumbing@gmail.com"
 

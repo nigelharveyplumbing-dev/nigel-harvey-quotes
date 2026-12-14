@@ -32,7 +32,7 @@ class GrowthBatch2Tests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         root = ElementTree.fromstring(response.text)
         paths = [urlsplit(loc.text).path for loc in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        self.assertEqual(len(paths), 78)
+        self.assertEqual(len(paths), 76)
         self.assertEqual(len(set(paths)), len(paths))
         titles = {}
         for path in paths:
@@ -53,7 +53,7 @@ class GrowthBatch2Tests(unittest.TestCase):
                 self.assertNotIn("Illustrative stock photography; this is not a completed", page.text)
                 self.assertFalse(soup.select('script[src*="googletagmanager"]'))
                 for link in soup.select('a[href^="tel:"]'):
-                    self.assertEqual(link["href"], "tel:07595725547")
+                    self.assertEqual(link["href"], "tel:07466428181")
                 for link in soup.select("a[href]"):
                     href = link["href"]
                     if href.startswith("/") and not href.startswith("//"):
@@ -67,7 +67,7 @@ class GrowthBatch2Tests(unittest.TestCase):
 
     def test_priority_intent_and_internal_routes(self):
         for path, phrases in {
-            "/": ("Surrey &amp; South West London", "Guildford based", "/plumber-guildford"),
+            "/": ("Your Local Plumber in Guildford", "Based in Guildford", "/emergency-plumber-guildford"),
             "/plumber-guildford": ("Plumber in Guildford", "Common Guildford plumbing enquiries",
                                    "/leak-repair-guildford", "/general-plumbing-surrey"),
             "/plumber-aldershot": ("Guildford-based Nigel", "/leak-repair-aldershot"),

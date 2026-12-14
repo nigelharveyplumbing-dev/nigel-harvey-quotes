@@ -90,7 +90,7 @@ try{
  assert.equal((await anonymous.request.get(origin+draft,{headers:{Authorization:'Basic ZmFrZTpmYWtl'}})).status(),404);
  assert(!(await(await anonymous.request.get(origin+'/advice')).text()).includes(draft));
  const sitemap=await(await anonymous.request.get(origin+'/sitemap.xml')).text();
- assert.equal((sitemap.match(/<loc>/g)||[]).length,83);assert(!sitemap.includes(draft));
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,81);assert(!sitemap.includes(draft));
  await anonymous.close();
  });
  const auth=Buffer.from(`${credentials.username}:${credentials.password}`).toString('base64');
@@ -136,6 +136,7 @@ try{
    diagnostics.images.push({name,device,images});
    await step('metadata-and-content',async()=>{
    if(path===draft){assert.match(response.headers()['x-robots-tag'],/noindex/);assert.equal(response.headers()['cache-control'],'private, no-store');assert.equal(await page.locator('#public-analytics').getAttribute('data-send-to-google'),'false')}
+   else if (['woking','farnham-leak'].includes(name)) assert(!/noindex/i.test(response.headers()['x-robots-tag']||''));
    else assert(!response.headers()['x-robots-tag']);
    const graphs=[];for(const s of await page.locator('script[type="application/ld+json"]').all())graphs.push(JSON.parse(await s.textContent()));
    if(path===draft){

@@ -7,6 +7,7 @@ from fastapi import Request
 from business.config import (COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_TEL, GOOGLE_BUSINESS_PROFILE_URL, GOOGLE_RATING_VALUE, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_URL, GOOGLE_REVIEW_1_TEXT, GOOGLE_REVIEW_1_AUTHOR, GOOGLE_REVIEW_2_TEXT, GOOGLE_REVIEW_2_AUTHOR, GOOGLE_REVIEW_3_TEXT, GOOGLE_REVIEW_3_AUTHOR)
 from business.public_layout import render_shared_public_page
 from business.local_service_guidance import LOCAL_GUIDANCE
+from business.location_policy import overview_active, service_active
 
 def build_homepage_faq_schema() -> str:
     faq_items = [
@@ -74,12 +75,12 @@ def public_business_entity(canonical_home: str) -> dict:
         "telephone": "+44" + COMPANY_PHONE_TEL[1:],
         "email": COMPANY_EMAIL,
         "location": {"@type": "Place", "name": "Guildford, Surrey"},
-        "areaServed": ["Guildford", "Woking", "Farnham", "Godalming", "Camberley", "Aldershot", "Leatherhead", "Epsom", "Farnborough", "West Horsley", "Weybridge", "Cobham", "Surrey", "South West London"] + [item["name"] for item in SOUTH_WEST_LONDON_PAGES],
+        "areaServed": ["Guildford", "Burpham", "Merrow"],
         "url": canonical_home,
         "logo": {"@type": "ImageObject", "url": canonical_home + "site-images/nigel-harvey-logo.png", "width": 430, "height": 130},
         "hasMap": GOOGLE_BUSINESS_PROFILE_URL,
         "sameAs": [GOOGLE_BUSINESS_PROFILE_URL],
-        "description": "Nigel Harvey Plumbing is a Guildford-based domestic plumbing service operated by Nigel Harvey, covering Surrey and nearby areas for general plumbing, bathrooms, leaks, pipework and repairs, with out-of-hours emergency callouts subject to availability.",
+        "description": "Nigel Harvey Plumbing is a Guildford-based domestic plumbing service operated by Nigel Harvey, providing local Guildford general plumbing, bathrooms, leaks, pipework and repairs, with out-of-hours emergency callouts subject to availability.",
     }
 
 
@@ -174,9 +175,9 @@ SOUTH_WEST_LONDON_PAGES = [
 
 SERVICE_PAGES = [
     {"slug":"emergency-plumber-surrey","title":"Emergency Plumbing Callouts in Surrey","meta":"Emergency plumbing in Surrey, including overnight, subject to availability. Call or leave a message with your postcode and problem.","heading":"Emergency Plumbing Callouts in Surrey","intro":"Water escaping from a pipe or fitting, a failed toilet or another pressing plumbing issue? Emergency and out-of-hours callouts may be available, including overnight. Call or leave a message with your postcode and the problem. Nigel may not answer immediately, and attendance is subject to availability. For a significant leak, isolate the water if it is safe to do so.","body":"Explain where the problem is, whether water is still escaping and what you have safely been able to isolate. Your postcode helps Nigel confirm whether he can attend. Overnight attendance is not guaranteed; response and timing depend on availability, the issue and location. An online form can provide details, but a call is better for a time-sensitive problem.","keywords":"urgent plumber Surrey, plumbing leak Surrey, burst pipe Guildford"},
-    {"slug":"general-plumbing-surrey","title":"General Plumbing in Surrey","meta":"Guildford-based plumber for general plumbing, replacement taps and sinks, outside taps, radiators, pipework installations and repairs across Surrey.","heading":"General Plumbing & Installations in Surrey","intro":"Nigel handles domestic plumbing repairs and planned fitting work: replacement taps, kitchen sinks and basins, outside taps, radiator valves, leaks, waste connections and pipework alterations around Guildford and Surrey.","body":"Say whether you need a new installation, replacement fitting or repair, and describe the existing plumbing. Send the postcode and any relevant fitting details or photographs; Nigel can then discuss the scope, access, materials and charges before arranging work.","keywords":"general plumbing Surrey, plumber Surrey, plumbing installations Surrey"},
+    {"slug":"general-plumbing-surrey","title":"General Plumbing in Guildford","meta":"Guildford-based plumber for general plumbing, replacement taps and sinks, outside taps, radiators, pipework installations and repairs in Guildford.","heading":"General Plumbing & Installations in Guildford","intro":"Nigel handles domestic plumbing repairs and planned fitting work: replacement taps, kitchen sinks and basins, outside taps, radiator valves, leaks, waste connections and pipework alterations in Guildford.","body":"Say whether you need a new installation, replacement fitting or repair, and describe the existing plumbing. Send the postcode and any relevant fitting details or photographs; Nigel can then discuss the scope, access, materials and charges before arranging work.","keywords":"general plumbing Guildford, plumber Guildford, plumbing installations Guildford"},
     {"slug":"bathroom-plumbing-surrey","title":"Bathroom Fitting & Refits in Surrey","meta":"Bathroom fitting and renovations in Surrey. Discuss refits, shower installations, sanitaryware, plumbing and tiling with Guildford-based Nigel.","heading":"Bathroom Fitting & Renovations in Surrey","intro":"Planning a new bathroom, renovation or shower installation? Nigel can discuss full bathroom refits, replacement sanitaryware, shower fittings, tiling and the first- and second-fix plumbing involved, as well as smaller bathroom updates.","body":"Tell Nigel whether you are planning a complete bathroom refurbishment or replacing a shower, basin, toilet or bath. Share the postcode, room dimensions, proposed layout and any fitting details to discuss access, pipework changes, waterproofing and the scope of a quotation.","keywords":"bathroom fitter Surrey, bathroom fitting Surrey, bathroom renovation Surrey"},
-    {"slug":"heating-repairs-surrey","title":"Radiators & Heating Plumbing in Surrey","meta":"Radiator, valve, towel radiator and heating pipework plumbing around Guildford and nearby Surrey areas. Discuss the work with Nigel.","heading":"Radiators & Heating Plumbing in Surrey","intro":"Nigel can help with plumbing-related heating work such as radiators, towel radiators, valves and associated pipework. Describe which rooms and fittings are affected.","body":"For a radiator enquiry, say whether the issue is a valve, a leak or a planned replacement, and whether the pipework position will change. Nigel can discuss the practical plumbing work required.","keywords":"radiator plumber Surrey, radiator valves Guildford, heating pipework"},
+    {"slug":"heating-repairs-surrey","title":"Radiator Plumbing in Guildford","meta":"Radiator, valve, towel radiator and heating pipework plumbing in Guildford. Discuss the work with Nigel.","heading":"Radiator Plumbing in Guildford","intro":"Nigel can help with plumbing-related heating work such as radiators, towel radiators, valves and associated pipework. Describe which rooms and fittings are affected.","body":"For a radiator enquiry, say whether the issue is a valve, a leak or a planned replacement, and whether the pipework position will change. Nigel can discuss the practical plumbing work required.","keywords":"radiator plumber Guildford, radiator valves Guildford, heating pipework"},
 ]
 
 PRIMARY_LOCATION_NOTES = {
@@ -282,7 +283,7 @@ def add_batch8_context(html: str, path: str) -> str:
         section = ('<section class="section-alt" id="batch8-home-context"><div class="wrap"><div class="intro">'
                    '<h2>Planning a shower or bathroom job?</h2>'
                    '<p>Understanding the preparation can help you explain the work you need. '
-                   '<a href="/bathroom-plumbing-surrey">Bathroom and shower plumbing</a> '
+                   '<a href="/bathroom-plumbing-guildford">Bathroom and shower plumbing</a> '
                    'covers the service enquiries Nigel can discuss.</p>' + proof_html +
                    '<p><a href="/request-quote">Send your job details and postcode</a> '
                    'to discuss whether a visit is needed.</p></div></div></section>')
@@ -362,10 +363,10 @@ def render_location_page(location_name: str, logo_html: str, request: Request | 
         return render_south_west_london_page(london, request, absolute_url=absolute_url)
     related = ''.join(
         f'<a href="/plumber-{escape(item["slug"])}">Plumber in {escape(item["name"])}</a>'
-        for item in LOCATION_PAGES if item['name'] != location_name
+        for item in LOCATION_PAGES if item['name'] != location_name and overview_active(item['slug'])
     )
     slug = location_name.lower()
-    coverage_label = "Hampshire enquiries" if slug == "farnborough" else "Surrey coverage"
+    coverage_label = "Hampshire enquiries" if slug == "farnborough" else ("Guildford coverage" if overview_active(slug) else "Surrey coverage")
     canonical = absolute_url(f"/plumber-{slug}", request)
     is_guildford = slug == "guildford"
     primary_note = PRIMARY_LOCATION_NOTES.get(slug)
@@ -481,10 +482,10 @@ def render_location_page(location_name: str, logo_html: str, request: Request | 
 <div class="topbar"><div class="wrap"><span>Local plumber serving Guildford &amp; Surrey</span><span>Call Nigel: {escape(COMPANY_PHONE)} &nbsp; · &nbsp; {escape(COMPANY_EMAIL)}</span></div></div>
 <header class="site-header"><div class="wrap site-nav"><div class="brand">Nigel Harvey <small>PLUMBING</small></div><div class="navlinks"><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a><a class="btn" href="/request-quote">Get a Quote</a></div></div></header>
 <section class="guildford-hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">Nigel Harvey Plumbing · Guildford</div><h1>Plumber in Guildford</h1><p>Guildford plumbing repairs for leaking taps, running toilets, wastes, radiator valves and pipework, alongside planned shower and bathroom plumbing. I’m based in Guildford; you deal directly with me, Nigel, and I’ll discuss the work and availability before any visit.</p><div class="actions"><a class="btn" href="/request-quote">Get a Quote</a><a class="btn white" href="tel:{escape(COMPANY_PHONE_TEL)}">Call {escape(COMPANY_PHONE)}</a></div></div></div></section>
-<div class="trust"><div class="wrap trustgrid"><div><strong>Local &amp; independent</strong><span>Based in Guildford</span></div><div><strong>Clear communication</strong><span>Deal directly with Nigel</span></div><div><strong>Clear quotes</strong><span>Work &amp; charges explained</span></div><div><strong>Surrey coverage</strong><span>Guildford &amp; nearby areas</span></div></div></div>
+<div class="trust"><div class="wrap trustgrid"><div><strong>Local &amp; independent</strong><span>Based in Guildford</span></div><div><strong>Clear communication</strong><span>Deal directly with Nigel</span></div><div><strong>Clear quotes</strong><span>Work &amp; charges explained</span></div><div><strong>Guildford coverage</strong><span>Guildford &amp; nearby areas</span></div></div></div>
 <section id="services"><div class="wrap"><div class="intro"><h2>Plumbing services in Guildford</h2><p>Whether you have a leaking fitting, a toilet that is not working properly, a radiator or valve problem, or planned bathroom plumbing, send the details directly to Nigel. Photos and a short description can help establish what may be required before the visit.</p></div><div class="service-links">{local_service_links}</div></div></section>
 <section class="section-pale"><div class="wrap"><div class="intro"><h2>Domestic plumbing work I can help with</h2><p>Practical plumbing repairs and planned work for homes and landlords across Guildford.</p></div><div class="cards"><div class="card"><h3>Leaks, taps &amp; toilets</h3><p>Repairs to leaking pipework and fittings, taps, toilet mechanisms, wastes, traps and other everyday plumbing problems.</p></div><div class="card"><h3>Bathrooms &amp; showers</h3><p>Bathroom plumbing, sanitaryware connections, shower pipework, first and second fix work and practical plumbing alterations.</p></div><div class="card"><h3>Radiators &amp; pipework</h3><p>Radiators, TRVs and valves, towel radiators, pipework alterations and plumbing-related heating work.</p></div></div></div></section>
-<section><div class="wrap"><div class="intro"><h2>Common Guildford plumbing enquiries</h2><p>Small repairs matter too. If a tap keeps dripping, a toilet runs after flushing, a waste leaks under the sink or a radiator valve needs attention, tell me what you can see and whether the water can be safely isolated.</p><p>For a plumbing enquiry, send your Guildford postcode and describe whether you need a repair, a replacement fitting or planned pipework. Note the affected tap, sink, toilet, radiator, shower or other fixture, and include photographs of safely accessible areas if useful. You can discuss the scope before agreeing a visit.</p><p>For a specific problem, read about <a href="/leak-repair-guildford">leak repairs</a> or <a href="/toilet-repair-guildford">toilet repairs in Guildford</a>. For a wider mix of minor jobs, see <a href="/general-plumbing-surrey">general plumbing in Surrey</a>. For an urgent issue, see the <a href="/emergency-plumber-surrey">emergency plumbing information</a> and call or leave a message. Response times and attendance are subject to availability.</p><p>I am based in Guildford; if you are in <a href="/plumber-merrow">Merrow</a>, <a href="/plumber-burpham">Burpham</a>, <a href="/plumber-worplesdon">Worplesdon</a> or West Horsley, send the postcode with your enquiry.</p></div></div></section>
+<section><div class="wrap"><div class="intro"><h2>Common Guildford plumbing enquiries</h2><p>Small repairs matter too. If a tap keeps dripping, a toilet runs after flushing, a waste leaks under the sink or a radiator valve needs attention, tell me what you can see and whether the water can be safely isolated.</p><p>For a plumbing enquiry, send your Guildford postcode and describe whether you need a repair, a replacement fitting or planned pipework. Note the affected tap, sink, toilet, radiator, shower or other fixture, and include photographs of safely accessible areas if useful. You can discuss the scope before agreeing a visit.</p><p>For a specific problem, read about <a href="/leak-repair-guildford">leak repairs</a> or <a href="/toilet-repair-guildford">toilet repairs in Guildford</a>. For a wider mix of minor jobs, see <a href="/general-plumbing-surrey">general plumbing in Guildford</a>. For an urgent issue, see the <a href="/emergency-plumber-guildford">emergency plumbing information</a> and call or leave a message. Response times and attendance are subject to availability.</p><p>I am based in Guildford; if you are in <a href="/plumber-merrow">Merrow</a>, <a href="/plumber-burpham">Burpham</a>, Worplesdon or West Horsley, send the postcode with your enquiry.</p></div></div></section>
 <section class="section-dark" id="about"><div class="wrap"><div class="intro"><h2>A local Guildford plumber you deal with directly</h2><p>Nigel Harvey Plumbing is based in Guildford. When you enquire, you deal directly with Nigel rather than a call centre or salesperson. The aim is straightforward communication, a clear quotation and a practical plan for getting the work completed.</p></div><div class="cards"><div class="card"><h3>Direct contact</h3><p>Speak directly with the person who will be carrying out the plumbing work.</p></div><div class="card"><h3>Clear quotations</h3><p>Work and relevant charges can be set out before you decide whether to proceed.</p></div><div class="card"><h3>Local coverage</h3><p>Based in Guildford and covering surrounding towns and villages across Surrey.</p></div></div></div></section>
 <section class="review-section" id="reviews"><div class="wrap"><div class="intro"><h2>Customer reviews</h2><p>Recent independent Google feedback from plumbing customers.</p></div><div class="reviewbox">{reviews_html}</div></div></section>
 <section id="areas"><div class="wrap"><div class="intro"><h2>Areas near Guildford</h2><p>As well as Guildford itself, plumbing work is available across nearby Surrey areas. Use the local pages below for more information.</p></div><div class="area-links">{related}</div></div></section>
@@ -542,8 +543,8 @@ def render_location_page(location_name: str, logo_html: str, request: Request | 
 
 
 def render_service_page(service: dict, logo_html: str, request: Request | None = None, *, absolute_url, review_badge_html: str = '') -> str:
-    service_links = ''.join(f'<a href="/{escape(item["slug"])}">{escape(item["title"])}</a>' for item in SERVICE_PAGES if item['slug'] != service['slug'])
-    location_links = ''.join(f'<a href="/plumber-{escape(item["slug"])}">Plumber in {escape(item["name"])}</a>' for item in LOCATION_PAGES)
+    service_links = ''.join(f'<a href="/{escape(item["slug"])}">{escape(item["title"])}</a>' for item in SERVICE_PAGES if item['slug'] != service['slug'] and item["slug"] not in {"emergency-plumber-surrey", "bathroom-plumbing-surrey"}) + '<a href="/emergency-plumber-guildford">Emergency plumbing in Guildford</a><a href="/bathroom-plumbing-guildford">Bathroom fitting in Guildford</a>'
+    location_links = '<a href="/">Plumber in Guildford</a>' if service["slug"] in {"general-plumbing-surrey", "heating-repairs-surrey"} else ''.join(f'<a href="/plumber-{escape(item["slug"])}">Plumber in {escape(item["name"])}</a>' for item in LOCATION_PAGES)
     # The county service hub links to its actual town/service pages, as well as
     # the overview pages. Farnborough has no published local-service matrix.
     local_service_slug = {"emergency-plumber-surrey": "emergency-plumber",
@@ -574,8 +575,8 @@ def render_service_page(service: dict, logo_html: str, request: Request | None =
     ) if service["slug"] == "bathroom-plumbing-surrey" else ""
     page_title = {
         "emergency-plumber-surrey": "Emergency Plumbing in Surrey",
-        "general-plumbing-surrey": "General Plumbing in Surrey",
-        "heating-repairs-surrey": "Radiator & Heating Repairs in Surrey",
+        "general-plumbing-surrey": "General Plumbing in Guildford",
+        "heating-repairs-surrey": "Radiator Repairs Guildford",
     }.get(service["slug"], service["title"]) + " | Nigel Harvey Plumbing"
     canonical = absolute_url(f"/{service['slug']}", request)
     breadcrumb_schema = json.dumps({
@@ -592,7 +593,7 @@ def render_service_page(service: dict, logo_html: str, request: Request | None =
         "name": service["title"],
         "serviceType": service["heading"],
         "provider": {"@id": absolute_url("/", request) + "#business"},
-        "areaServed": [item["name"] for item in LOCATION_PAGES] + ["Surrey"],
+        "areaServed": ["Guildford"] if service["slug"] in {"general-plumbing-surrey", "heating-repairs-surrey"} else [item["name"] for item in LOCATION_PAGES] + ["Surrey"],
         "url": canonical,
         "description": service["meta"],
     }, ensure_ascii=False)
@@ -606,7 +607,7 @@ def render_service_page(service: dict, logo_html: str, request: Request | None =
         'clarify the scope, without taking fittings apart.</p>'
         '<p>See local information for <a href="/plumber-guildford">Guildford</a> and '
         '<a href="/plumber-woking">Woking</a>, or explore '
-        '<a href="/bathroom-plumbing-surrey">bathroom and shower plumbing</a> and '
+        '<a href="/bathroom-plumbing-guildford">bathroom and shower plumbing</a> and '
         '<a href="/heating-repairs-surrey">radiator and heating pipework</a>. '
         '<a href="/request-quote">Send your details to request a quote</a>.</p></div>'
     ) if service["slug"] == "general-plumbing-surrey" else ""
@@ -630,13 +631,13 @@ def render_service_page(service: dict, logo_html: str, request: Request | None =
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(page_title)}</title><meta name="description" content="{escape(service['meta'])}"><meta name="keywords" content="{escape(service['keywords'])}"><link rel="canonical" href="{escape(canonical)}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(page_title)}"><meta property="og:description" content="{escape(service['meta'])}"><meta property="og:url" content="{escape(canonical)}"><script type="application/ld+json">{breadcrumb_schema}</script><script type="application/ld+json">{service_schema}</script></head>
 <body><div class="top"><div class="wrap nav"><div class="brand">Nigel Harvey Ltd<small>{escape(service['title'])}</small></div><div class="nav-actions"><a class="btn btn-light" href="tel:{escape(COMPANY_PHONE_TEL)}">Call Nigel</a><a class="btn btn-primary" href="/request-quote">Request a Quote</a><a class="btn btn-light" href="/">Home</a></div></div></div>
 <main>
-<div class="wrap hero"><div class="hero-card"><div>{logo_html}</div><div class="eyebrow">Surrey plumbing service</div><h1>{escape(service['heading'])}</h1><p class="lead">{escape(service['intro'])}</p><div class="hero-review-badge">{review_badge_html}</div><div class="nav-actions"><a class="btn btn-green" href="tel:{escape(COMPANY_PHONE_TEL)}">Call {escape(COMPANY_PHONE)}</a><a class="btn btn-primary" href="/request-quote">Request a Quote</a></div></div></div>
+<div class="wrap hero"><div class="hero-card"><div>{logo_html}</div><div class="eyebrow">Guildford plumbing service</div><h1>{escape(service['heading'])}</h1><p class="lead">{escape(service['intro'])}</p><div class="hero-review-badge">{review_badge_html}</div><div class="nav-actions"><a class="btn btn-green" href="tel:{escape(COMPANY_PHONE_TEL)}">Call {escape(COMPANY_PHONE)}</a><a class="btn btn-primary" href="/request-quote">Request a Quote</a></div></div></div>
 <div class="wrap section"><h2>What to tell Nigel</h2><p>{escape(service['body'])}</p><div class="grid3"><div class="card item"><h3>Where is the job?</h3><p>Send the postcode so Nigel can confirm whether the location is in his service area.</p></div><div class="card item"><h3>What is happening?</h3><p>Describe the fixture or pipework and whether this is a repair or planned installation.</p></div><div class="card item"><h3>How to get in touch</h3><p>Call for a pressing problem or use the quote form for planned work. You deal directly with Nigel.</p></div></div></div>
 {general_detail}
 {urgent_detail}
 {planning_detail}
 {town_service_links}
-<div class="wrap section"><h2>Areas covered for {escape(service['heading']).lower()}</h2><p>We also cover nearby towns for customers searching for this service in Surrey.</p><div class="pill-links">{location_links}</div></div>
+<div class="wrap section"><h2>Areas covered for {escape(service['heading']).lower()}</h2><p>Based in Guildford, I also consider nearby enquiries depending on the job and availability.</p><div class="pill-links">{location_links}</div></div>
 <div class="wrap section"><h2>Related plumbing services</h2><div class="pill-links">{service_links}</div></div>
 <div class="wrap section"><h2>Frequently asked questions</h2><div class="faq-grid"><div class="card faq"><h3>How do I check whether you cover my address?</h3><p>Send your postcode and a short description. Nigel can confirm the location before arranging any work.</p></div><div class="card faq"><h3>Can I request a quote online?</h3><p>Yes. Send your details through the online quote form. Submission does not confirm a booking.</p></div><div class="card faq"><h3>What if the problem is urgent?</h3><p>Call Nigel to discuss the issue and availability. Isolate an active leak if it is safe to do so.</p></div></div></div>
 <div class="wrap"><div class="hero-card cta"><div><h2 style="margin:0 0 8px">Need help with {escape(service['heading']).lower()}?</h2><div style="color:var(--muted)">Call Nigel or send your job details online to discuss the next step.</div></div><div class="nav-actions"><a class="btn btn-green" href="tel:{escape(COMPANY_PHONE_TEL)}">Call Nigel</a><a class="btn btn-primary" href="/request-quote">Request a Quote</a></div></div></div>
@@ -847,7 +848,7 @@ def render_local_service_location_page(service: dict, location: dict, logo_html:
         focused_links_html += (
             f"<h3>Bathroom fitting and renovation enquiries in {escape(area)}</h3>"
             f"<p>{escape(fitting_details)}</p>"
-            '<p>See <a href="/bathroom-plumbing-surrey">bathroom fitting across Surrey</a> for the broader service, '
+            '<p>See <a href="/bathroom-plumbing-guildford">bathroom fitting in Guildford</a> for the broader service, '
             f'<a href="/plumber-{escape(area_slug)}">general plumbing in {escape(area)}</a> for smaller jobs, '
             'or <a href="/request-quote">request a bathroom fitting quote</a>.</p>'
         )
@@ -896,7 +897,7 @@ def render_local_service_location_page(service: dict, location: dict, logo_html:
         f'{related_links[0]} and {related_links[1]}.</p>'
     )
     priority_html = (f'<div class="wrap section"><h2>{escape(detail[0])}</h2><p>{escape(detail[1])}</p>'
-                     f'{water_isolation_link_html}{whatsapp_html}{farnham_advice_html}{focused_links_html}{local_navigation_html}<p>For other domestic plumbing jobs, see <a href="/general-plumbing-surrey">general plumbing in Surrey</a> '
+                     f'{water_isolation_link_html}{whatsapp_html}{farnham_advice_html}{focused_links_html}{local_navigation_html}<p>For other domestic plumbing jobs, see <a href="/general-plumbing-surrey">general plumbing in Guildford</a> '
                      'or <a href="/request-quote">send the job details</a>.</p></div>') if detail else ""
     if service_slug == "bathroom-plumbing" and area_slug in {"woking", "leatherhead", "godalming"}:
         # Improve existing, relevant bathroom pages rather than creating overlapping town URLs.
@@ -928,10 +929,29 @@ def render_local_service_location_page(service: dict, location: dict, logo_html:
         ("leak-repair", "aldershot"): "Leak Repair Aldershot | Pipes | Nigel Harvey Plumbing",
         ("toilet-repair", "leatherhead"): "Toilet Repair Leatherhead | Nigel Harvey Plumbing",
     }.get((service_slug, area_slug), f"{title} in {area} | Nigel Harvey Plumbing")
+    if area_slug == "guildford" and service_slug == "emergency-plumber":
+        page_title = "Emergency Plumber Guildford | Nigel Harvey Plumbing"
+        heading = "Emergency Plumber in Guildford"
+        priority_html += (
+            '<div class="wrap section"><h2>Emergency and out-of-hours plumbing</h2>'
+            '<p>For a time-sensitive leak or burst pipe, call Nigel with your postcode, where water is escaping and what you have safely isolated. '
+            'Overnight attendance is not guaranteed. Attendance is subject to availability, and Nigel may not answer immediately. '
+            'An online enquiry can provide details, but calling is better for urgent problems.</p></div>'
+        )
+    if area_slug == "guildford" and service_slug == "bathroom-plumbing":
+        page_title = "Bathroom Fitters Guildford | Nigel Harvey Plumbing"
+        heading = "Bathroom Fitting & Renovations in Guildford"
+        meta_description = "Bathroom fitting and renovations in Guildford, including shower installations, sanitaryware, tiling and pipework. Discuss your plans with Nigel."
+        priority_html += (
+            '<div class="wrap section"><h2>Full bathroom refits and shower installations</h2>'
+            '<p>From replacing individual fittings to a full refurbishment, Nigel can discuss first- and second-fix plumbing, sanitaryware, tiling and preparation. '
+            'Existing supplies, waste routes, waterproofing and hidden damage can affect the scope. Electrical work requires the appropriate qualified trade. '
+            'Share room dimensions, proposed layout and fitting details before arranging an inspection or quote.</p></div>'
+        )
     problem_items = "".join(f"<li>{escape(item)}</li>" for item in service["problems"])
     related_locations = "".join(
         f'<a href="/{escape(service_slug)}-{escape(neighbour)}">{escape(title)} in {escape(LOCAL_SERVICE_AREA_NAMES[neighbour])}</a>'
-        for neighbour in LOCAL_SERVICE_NEARBY_AREAS[area_slug]
+        for neighbour in LOCAL_SERVICE_NEARBY_AREAS[area_slug] if service_active(neighbour)
     )
     related_services = "".join(
         f'<a href="/{escape(item["slug"])}-{escape(area_slug)}">{escape(item["title"])} in {escape(area)}</a>'

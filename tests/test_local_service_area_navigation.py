@@ -51,8 +51,10 @@ class LocalServiceAreaNavigationTests(unittest.TestCase):
                     links_region = heading.find_next("div", class_="pill-links")
                     self.assertIsNotNone(links_region)
                     links = [a.get("href") for a in links_region.find_all("a")]
-                    self.assertGreaterEqual(len(links), 3)
-                    self.assertLessEqual(len(links), 4)
+                    self.assertGreaterEqual(len(links), 1)
+                    self.assertLessEqual(len(links), 3)
+                    self.assertTrue(all(x.rsplit("-", 1)[1] in {"guildford", "burpham", "merrow"} for x in links))
+                    self.assertNotIn("noindex", response.headers.get("x-robots-tag", "").lower())
                     self.assertEqual(len(links), len(set(links)))
                     self.assertTrue(set(links) <= known_paths)
                     self.assertNotIn(path, links)
@@ -65,12 +67,10 @@ class LocalServiceAreaNavigationTests(unittest.TestCase):
     def test_fairlands_and_guildford_emergency_navigation_is_local(self):
         expected = {
             "/emergency-plumber-fairlands": (
-                "/emergency-plumber-worplesdon", "/emergency-plumber-burpham",
-                "/emergency-plumber-guildford", "/emergency-plumber-woking",
+                "/emergency-plumber-burpham", "/emergency-plumber-guildford",
             ),
             "/emergency-plumber-guildford": (
                 "/emergency-plumber-merrow", "/emergency-plumber-burpham",
-                "/emergency-plumber-shalford", "/emergency-plumber-worplesdon",
             ),
         }
         for path, target_links in expected.items():

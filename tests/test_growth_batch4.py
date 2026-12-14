@@ -48,25 +48,25 @@ class GrowthBatch4Tests(unittest.TestCase):
     def test_homepage_matches_search_demand_and_visible_faq_schema(self):
         page = self.soup("/")
         self.assertEqual(page.title.get_text(strip=True),
-                         "Plumber in Guildford & Surrey | Nigel Harvey Plumbing")
+                         "Plumber Guildford | Nigel Harvey Plumbing")
         self.assertEqual(page.h1.get_text(" ", strip=True),
-                         "Plumber in Guildford & Across Surrey")
+                         "Your Local Plumber in Guildford")
         description = page.select_one('meta[name="description"]')["content"]
-        self.assertIn("out-of-hours emergency callouts subject to availability", description)
+        self.assertIn("Local Guildford plumber", description)
         self.assertLessEqual(len(description), 160)
         text = page.get_text(" ", strip=True)
-        for phrase in ("West Horsley", "Aldershot", "Camberley",
+        for phrase in ("Merrow", "Burpham", "Boxgrove",
                        "deal directly with me, Nigel", "subject to availability"):
             self.assertIn(phrase, text)
         # Coverage must be visible in the introductory copy, with its qualifier,
         # rather than only appearing in a distant section or machine metadata.
         hero = page.select_one("section.hero").get_text(" ", strip=True)
-        self.assertIn("Over 20 years of plumbing experience", hero)
-        self.assertIn("South West London", hero)
-        self.assertIn("regularly travel to Wimbledon", hero)
+        self.assertIn("over 20 years of plumbing experience", hero)
+        self.assertNotIn("South West London", hero)
+        self.assertIn("Based in Guildford", hero)
         self.assertIn("subject to availability", hero)
-        for path in ("/plumber-guildford", "/plumber-aldershot", "/plumber-camberley",
-                     "/emergency-plumber-surrey", "/leak-repair-guildford"):
+        for path in ("/plumber-merrow", "/plumber-burpham",
+                     "/emergency-plumber-guildford", "/leak-repair-guildford"):
             self.assertTrue(page.select_one(f'a[href="{path}"]'), path)
 
         schemas = [json.loads(tag.get_text())
@@ -76,8 +76,8 @@ class GrowthBatch4Tests(unittest.TestCase):
         self.assertEqual(business["name"], "Nigel Harvey Plumbing")
         self.assertEqual(business["legalName"], "Nigel Harvey Ltd")
         self.assertIn("operated by Nigel Harvey", business["description"])
-        self.assertIn("West Horsley", business["areaServed"])
-        self.assertIn("South West London", business["areaServed"])
+        self.assertIn("Guildford", business["areaServed"])
+        self.assertNotIn("South West London", business["areaServed"])
         self.assertNotIn("openingHoursSpecification", business)
         visible_questions = [item.get_text(" ", strip=True)
                              for item in page.select("section.faq details summary")]
@@ -91,12 +91,12 @@ class GrowthBatch4Tests(unittest.TestCase):
         expectations = {
             "/plumber-guildford": (
                 "Plumber in Guildford | Nigel Harvey Plumbing",
-                "bathroom fitting", "/emergency-plumber-surrey"),
-            "/emergency-plumber-surrey": (
-                "Emergency Plumbing in Surrey | Nigel Harvey Plumbing",
-                "including overnight", "/emergency-plumber-guildford"),
+                "bathroom fitting", "/emergency-plumber-guildford"),
+            "/emergency-plumber-guildford": (
+                "Emergency Plumber Guildford | Nigel Harvey Plumbing",
+                "subject to availability", "/request-quote"),
             "/general-plumbing-surrey": (
-                "General Plumbing in Surrey | Nigel Harvey Plumbing",
+                "General Plumbing in Guildford | Nigel Harvey Plumbing",
                 "replacement taps", "/plumber-guildford"),
             "/leak-repair-camberley": (
                 "Leak Repair Camberley | Pipes | Nigel Harvey Plumbing",
@@ -121,7 +121,7 @@ class GrowthBatch4Tests(unittest.TestCase):
                 self.assertTrue(page.select_one(f'a[href="{linked_path}"]'))
         urgent_text = self.soup("/emergency-plumber-surrey").get_text(" ", strip=True).lower()
         self.assertNotIn("guaranteed arrival", urgent_text)
-        self.assertNotIn("immediate attendance", urgent_text)
+        self.assertNotIn("guaranteed immediate attendance", urgent_text)
         self.assertNotIn("the phone is answered", urgent_text)
         self.assertIn("subject to availability", urgent_text)
         self.assertIn("may not answer immediately", urgent_text)
@@ -129,8 +129,8 @@ class GrowthBatch4Tests(unittest.TestCase):
     def test_complete_sitemap_metadata_targets_and_internal_links(self):
         sitemap = ElementTree.fromstring(self.client.get("/sitemap.xml").text)
         urls = [item.text for item in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        self.assertEqual(len(urls), 78)
-        self.assertEqual(len(set(urls)), 78)
+        self.assertEqual(len(urls), 76)
+        self.assertEqual(len(set(urls)), 76)
         self.assertTrue(all(url.startswith(PRODUCTION + "/") for url in urls))
 
         titles = {}

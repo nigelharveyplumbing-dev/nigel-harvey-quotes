@@ -1225,6 +1225,8 @@ LANDING_PAGE_HTML = (Path(__file__).resolve().parent / "templates/legacy_landing
 SEO_CSS = public_pages.SEO_CSS
 
 
+from business import location_policy
+
 LOCATION_PAGES = public_pages.LOCATION_PAGES
 
 
@@ -1505,7 +1507,7 @@ def robots_txt(request: Request):
 def sitemap_xml(request: Request):
     urls = ["/", "/request-quote"]
     urls.extend(f"/plumber-{item['slug']}" for item in LOCATION_PAGES + public_pages.SOUTH_WEST_LONDON_PAGES)
-    urls.extend(f"/{item['slug']}" for item in SERVICE_PAGES)
+    urls.extend(f"/{item['slug']}" for item in SERVICE_PAGES if f"/{item['slug']}" not in location_policy.CONSOLIDATED_SERVICES)
     urls.extend(
         f"/{service['slug']}-{location['slug']}"
         for service in LOCAL_SERVICE_PAGES
@@ -1607,7 +1609,7 @@ def location_page(area_slug: str, request: Request):
     if not page:
         raise HTTPException(status_code=404, detail="Area page not found")
     logo_html = get_company_logo_html(get_company_logo_value())
-    return HTMLResponse(content=website_contact.add_quote_attribution(add_project_evidence(render_location_page(page["name"], logo_html), request)), media_type="text/html; charset=utf-8")
+    return HTMLResponse(content=website_contact.add_quote_attribution(add_project_evidence(render_location_page(page["name"], logo_html), request)), media_type="text/html; charset=utf-8", headers=location_policy.indexing_headers(location_policy.overview_active(area_slug)))
 
 
 
@@ -1616,6 +1618,9 @@ def local_service_location_page(service_slug: str, area_slug: str, request: Requ
     # The established Surrey service slugs contain a hyphen and otherwise match
     # this two-part route before FastAPI reaches /{service_slug}.
     full_slug = f"{service_slug}-{area_slug}".lower()
+    target = location_policy.CONSOLIDATED_SERVICES.get("/" + full_slug)
+    if target:
+        return RedirectResponse(url=target, status_code=301)
     established_service = next((item for item in SERVICE_PAGES if item["slug"] == full_slug), None)
     if established_service:
         logo_html = get_company_logo_html(get_company_logo_value())
@@ -1632,11 +1637,15 @@ def local_service_location_page(service_slug: str, area_slug: str, request: Requ
     logo_html = get_company_logo_html(get_company_logo_value())
     return HTMLResponse(
         content=website_contact.add_quote_attribution(add_project_evidence(render_local_service_location_page(service, location, logo_html, request), request)),
-        media_type="text/html; charset=utf-8"
+        media_type="text/html; charset=utf-8",
+        headers=location_policy.indexing_headers(location_policy.service_active(area_slug))
     )
 
 @app.get("/{service_slug}", response_class=HTMLResponse)
 def service_page(service_slug: str, request: Request):
+    target = location_policy.CONSOLIDATED_SERVICES.get("/" + service_slug.lower())
+    if target:
+        return RedirectResponse(url=target, status_code=301)
     page = next((item for item in SERVICE_PAGES if item["slug"] == service_slug.lower()), None)
     if not page:
         raise HTTPException(status_code=404, detail="Service page not found")
