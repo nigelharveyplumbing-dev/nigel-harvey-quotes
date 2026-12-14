@@ -95,6 +95,11 @@ def render_shared_public_page(html: str) -> str:
         style.decompose()
     style = soup.new_tag("style")
     style.string = SITE_CSS + "\n" + SUBPAGE_CSS
+    style.string += """
+.public-subpage .hero-contact-actions .btn.outline{background:transparent;color:#fff;border:2px solid #fff}
+.public-subpage .hero-contact-actions .btn.outline:hover{background:#fff;color:var(--navy)}
+.public-subpage .hero-contact-actions .btn.light{background:#fff;color:var(--navy)}
+"""
     head.append(style)
 
     # These nodes were page-family-specific decoration. Content sections stay.
@@ -115,6 +120,18 @@ def render_shared_public_page(html: str) -> str:
         body.append(main)
     else:
         main["id"] = "main"
+
+    # Normalize service and location hero contacts, leaving body links intact.
+    for actions in main.select(".hero-copy .actions, .hero-card .nav-actions"):
+        if not (actions.select_one('a[href="/request-quote"]') and actions.select_one('a[href^="tel:"]')):
+            continue
+        actions["class"] = ["actions", "hero-contact-actions"]
+        actions.clear()
+        actions.append(BeautifulSoup(_contact_markup(
+            '<a class="btn" href="/request-quote">Get a Quote</a>'
+            '<a class="btn outline" href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp Nigel</a>'
+            '<a class="btn light" href="tel:__COMPANY_PHONE_TEL__">Call Nigel</a>'
+        ), "html.parser"))
 
     fragment = BeautifulSoup(site_header(), "html.parser")
     for node in reversed(list(fragment.contents)):
